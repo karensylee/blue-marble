@@ -51,6 +51,10 @@ bluemarble "2025-07-29 14:43" --tz Pacific/Honolulu --res 4 -o tsunami_warning.p
 # Bare date -> solar noon over the Pacific
 bluemarble 2026-09-03 --size 2048 -o conga_line.png
 
+# Near-sided perspective (nsper) from geostationary orbit (35,786 km) or Apollo 17 altitude (29,400 km)
+bluemarble "2026-09-04 12:00" --proj nsper -o conga_line_geo.png
+bluemarble "2026-09-04 12:00" --proj nsper --altitude-km 29400 -o conga_line_apollo.png
+
 # Explicit UTC timestamp with black night side
 bluemarble 2026-03-22T22:00Z --night black -o kona_low.png
 ```
@@ -62,6 +66,10 @@ from bluemarble import make_blue_marble
 
 comp = make_blue_marble("2026-03-22 12:00", tz="Pacific/Honolulu", size=2048)
 comp.save("kona_low.png")
+
+# Near-sided perspective view (like a spacecraft camera at finite altitude)
+comp_nsper = make_blue_marble("2026-09-04 12:00", projection="nsper", altitude_km=35786, size=2048)
+comp_nsper.save("conga_line_nsper.png")
 
 # Inspect Hawaiʻi zoom or plot inline
 comp.show(mark_hawaii=True, coastlines=False)
@@ -81,8 +89,9 @@ Open [notebooks/blue_marble.ipynb](notebooks/blue_marble.ipynb) locally in Jupyt
    - **GOES-18 ABI L2 Multiband CMI Full Disk (`s3://noaa-goes18/ABI-L2-MCMIPF/`)**: bands `C01` (0.47 µm blue), `C02` (0.64 µm red), `C03` (0.86 µm NIR), and `C13` (10.3 µm IR).
    - Both satellites scan the full disk every 10 minutes (`:00`, `:10`, …). If a slot is missing, `bluemarble` automatically searches ±30 minutes and reports the exact scan times used.
 
-2. **Orthographic Reprojection (Water Hemisphere):**
-   - Both geostationary disks are projected directly into a shared orthographic full-disk grid centered at **178.25°W, 0°N** (the midpoint between 140.7°E and 137.2°W), sidestepping antimeridian (±180°) discontinuities.
+2. **Full-Disk Reprojection (`ortho` or `nsper`):**
+   - Both geostationary disks are projected directly into a shared full-disk grid centered at **178.25°W, 0°N** (the midpoint between 140.7°E and 137.2°W), sidestepping antimeridian (±180°) discontinuities.
+   - Choose **`ortho`** (orthographic, infinite viewing distance) or **`nsper`** (near-sided perspective from a finite camera altitude such as geostationary orbit at 35,786 km or Apollo 17's 1972 Blue Marble altitude of ~29,400 km, which naturally hides the unseen polar fringes beyond the GEO horizon).
 
 3. **True-Color Radiometry & Rayleigh Correction:**
    - Visible reflectance is corrected for solar zenith angle (with a smooth terminator limit at 84°) and atmospheric Rayleigh scattering via `pyspectral`.

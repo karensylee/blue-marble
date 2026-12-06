@@ -44,21 +44,61 @@ HAWAII = (-157.8, 20.8)
 log = logging.getLogger(__name__)
 
 
+SUPPORTED_PROJECTIONS = ("ortho", "nsper")
+
+
 # --------------------------------------------------------------------------- geometry
+def nsper_extent_radius(altitude_km: float) -> float:
+    """Projected disk radius (m) for PROJ ``nsper`` at ``altitude_km`` above WGS84."""
+    if altitude_km <= 0:
+        raise ValueError(f"altitude_km must be positive, got {altitude_km}")
+    h = altitude_km * 1000.0
+    return float(EARTH_A * np.sqrt(h / (h + 2.0 * EARTH_A)))
+
+
 def target_area(
     resolution_km: float = 4.0,
     center_lon: float = DEFAULT_CENTER_LON,
     center_lat: float = 0.0,
     size: int | None = None,
+    projection: str = "ortho",
+    altitude_km: float = GEO_ALT_KM,
 ):
-    """Orthographic 'full disk' AreaDefinition seen from above ``(center_lon, center_lat)``."""
+    """Full-disk AreaDefinition seen from above ``(center_lon, center_lat)``.
+
+    Parameters
+    ----------
+    projection : {"ortho", "nsper"}
+        ``"ortho"`` (orthographic, infinite viewing distance) or ``"nsper"``
+        (near-sided perspective from finite camera height ``altitude_km``).
+    altitude_km : float
+        Spacecraft altitude above Earth's surface in km when ``projection="nsper"``
+        (default ``35786.023`` km, geostationary orbit; e.g. ``29400`` km for
+        the 1972 Apollo 17 Blue Marble viewpoint).
+    """
     from pyresample.geometry import AreaDefinition
 
+    if projection not in SUPPORTED_PROJECTIONS:
+        raise ValueError(f"Unknown projection {projection!r}; expected one of {SUPPORTED_PROJECTIONS}")
+
+    if projection == "ortho":
+        radius_m = EARTH_A
+        proj = {"proj": "ortho", "lon_0": center_lon, "lat_0": center_lat, "ellps": "WGS84", "units": "m"}
+    else:
+        radius_m = nsper_extent_radius(altitude_km)
+        proj = {
+            "proj": "nsper",
+            "h": altitude_km * 1000.0,
+            "lon_0": center_lon,
+            "lat_0": center_lat,
+            "ellps": "WGS84",
+            "units": "m",
+        }
+
     if size is None:
-        size = round(2 * EARTH_A / 1000.0 / resolution_km)
-    proj = {"proj": "ortho", "lon_0": center_lon, "lat_0": center_lat, "ellps": "WGS84", "units": "m"}
-    extent = (-EARTH_A, -EARTH_A, EARTH_A, EARTH_A)
-    return AreaDefinition("blue_marble", "Pacific Blue Marble", "ortho", proj, size, size, extent)
+        size = round(2.0 * radius_m / 1000.0 / resolution_km)
+    extent = (-radius_m, -radius_m, radius_m, radius_m)
+    return AreaDefinition("blue_marble", "Pacific Blue Marble", projection, proj, size, size, extent)
 
 
 def satellite_zenith(lon, lat, sublon: float):
@@ -335,7 +375,7 @@ class Composite:
     def crop(self, lon: float = HAWAII[0], lat: float = HAWAII[1], half_width_km: float = 1200.0) -> np.ndarray:
         """Square crop ``(H, W, 3)`` around ``(lon, lat)`` — e.g. a Hawaiʻi zoom."""
         col, row = self.lonlat_to_pixel(lon, lat)
-        px_km = (2 * EARTH_A / 1000.0) / self.area.width
+        px_km = self.area.pixel_size_x / 1000.0
         h = int(half_width_km / px_km)
         r0, r1 = max(row - h, 0), min(row + h, self.area.height)
         c0, c1 = max(col - h, 0), min(col + h, self.area.width)
@@ -520,6 +560,8 @@ def make_blue_marble(
     size: int | None = None,
     center_lon: float | None = None,
     center_lat: float = 0.0,
+    projection: str = "ortho",
+    altitude_km: float = GEO_ALT_KM,
     night: str = "ir",
     match_colors: bool = True,
     glow: bool = True,
@@ -535,9 +577,14 @@ def make_blue_marble(
         Any date/time. Naive values are interpreted in ``tz`` (default Hawaiʻi time).
         A bare date defaults to local solar noon at the image centre (~22:00 UTC).
     resolution_km : float
-        Output pixel size at the disk centre (4 km -> ~3189 px square).
+        Output pixel size at the disk centre (4 km -> ~3189 px ortho / ~2738 px GEO nsper).
     size : int, optional
         Output size in pixels (overrides ``resolution_km``).
+    projection : {"ortho", "nsper"}
+        ``"ortho"`` (orthographic) or ``"nsper"`` (near-sided perspective from ``altitude_km``).
+    altitude_km : float
+        Camera height above Earth's surface in km when ``projection="nsper"``
+        (default geostationary altitude ``35786.023`` km).
     night : {"ir", "black", "none"}
         How to render the night hemisphere.
     out : path, optional
@@ -548,9 +595,12 @@ def make_blue_marble(
     if verbose:
         print(f"Requested {t:%Y-%m-%d %H:%M:%SZ} ({to_hst(t):%Y-%m-%d %H:%M} HST)")
     hgran, ggran = fetch_pair(t, search_minutes, verbose=verbose)
-    area = target_area(resolution_km, center_lon, center_lat, size=size)
+    area = target_area(
+        resolution_km, center_lon, center_lat, size=size, projection=projection, altitude_km=altitude_km
+    )
     if verbose:
-        print(f"Compositing onto {area.width}x{area.height} orthographic grid ...")
+        desc = f"{projection} (h={altitude_km:.0f} km)" if projection == "nsper" else projection
+        print(f"Compositing onto {area.width}x{area.height} {desc} grid ...")
 
     lon, lat = area.get_lonlats()
     ok = np.isfinite(lon) & (np.abs(lon) <= 360) & np.isfinite(lat) & (np.abs(lat) <= 90)

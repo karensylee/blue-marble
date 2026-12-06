@@ -3,7 +3,16 @@ import datetime as dt
 import numpy as np
 import pytest
 
-from bluemarble.composite import blend_weights, satellite_zenith, stretch
+from bluemarble.cli import build_parser
+from bluemarble.composite import (
+    EARTH_A,
+    GEO_ALT_KM,
+    blend_weights,
+    nsper_extent_radius,
+    satellite_zenith,
+    stretch,
+    target_area,
+)
 from bluemarble.sources import (
     GOES18_SUBLON,
     HIMAWARI_SUBLON,
@@ -136,3 +145,40 @@ def test_stretch_range_and_monotonic():
     y = stretch(x)
     assert y.min() == 0 and y.max() == pytest.approx(1)
     assert np.all(np.diff(y) >= 0)
+
+
+# ----------------------------------------------------------------- projections (ortho & nsper)
+def test_target_area_ortho_and_nsper():
+    a_ortho = target_area(resolution_km=10.0, projection="ortho")
+    a_geo = target_area(resolution_km=10.0, projection="nsper", altitude_km=GEO_ALT_KM)
+    a_low = target_area(resolution_km=10.0, projection="nsper", altitude_km=10_000.0)
+
+    assert a_ortho.proj_dict["proj"] == "ortho"
+    assert a_geo.proj_dict["proj"] == "nsper"
+    assert a_geo.proj_dict["h"] == pytest.approx(GEO_ALT_KM * 1000.0)
+    # Finite perspective sees less than a full hemisphere, shrinking with lower altitude
+    assert a_low.area_extent[2] < a_geo.area_extent[2] < a_ortho.area_extent[2] == pytest.approx(EARTH_A)
+    assert a_geo.pixel_size_x / 1000.0 == pytest.approx(10.0, rel=1e-2)
+
+    # Center maps back to (center_lon, center_lat), corners are outside the Earth limb
+    lon, lat = a_geo.get_lonlats()
+    mid = a_geo.width // 2
+    assert lon[mid, mid] == pytest.approx(-178.25, abs=0.2)
+    assert lat[mid, mid] == pytest.approx(0.0, abs=0.2)
+    assert not (np.isfinite(lon[0, 0]) and abs(lon[0, 0]) <= 360)
+
+
+def test_nsper_validation():
+    with pytest.raises(ValueError):
+        target_area(projection="mercator")
+    with pytest.raises(ValueError):
+        nsper_extent_radius(0)
+    with pytest.raises(ValueError):
+        nsper_extent_radius(-500)
+
+
+def test_cli_nsper_args():
+    args = build_parser().parse_args(["2026-09-04 12:00", "--proj", "nsper", "--altitude-km", "29400", "--size", "1024"])
+    assert args.proj == "nsper"
+    assert args.altitude_km == pytest.approx(29400.0)
+    assert args.size == 1024

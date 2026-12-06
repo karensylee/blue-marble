@@ -19,6 +19,7 @@ import yaml
 from PIL import Image
 
 from bluemarble import make_blue_marble
+from bluemarble.composite import GEO_ALT_KM, SUPPORTED_PROJECTIONS
 from bluemarble.timeutil import to_hst
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +42,8 @@ def main():
     p.add_argument("--config", default=str(ROOT / "events.yaml"))
     p.add_argument("--work-size", type=int, default=3072, help="Internal render size before downsampling")
     p.add_argument("--out-size", type=int, default=2048, help="Exported full-disk JPEG size")
+    p.add_argument("--proj", choices=list(SUPPORTED_PROJECTIONS), default="ortho", help="Target projection")
+    p.add_argument("--altitude-km", type=float, default=GEO_ALT_KM, help="Camera altitude (km) for --proj nsper")
     p.add_argument("--only", nargs="*", help="Optional event IDs to render")
     p.add_argument("--force", action="store_true", help="Re-render even if output JPEG already exists")
     args = p.parse_args()
@@ -76,6 +79,8 @@ def main():
                     fr["when"],
                     tz=fr.get("tz", "Pacific/Honolulu"),
                     size=args.work_size,
+                    projection=args.proj,
+                    altitude_km=args.altitude_km,
                     verbose=True,
                 )
                 comp.save(full_path, size=args.out_size, quality=90)
