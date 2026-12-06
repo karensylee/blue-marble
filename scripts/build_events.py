@@ -101,6 +101,19 @@ def main():
                 }
             else:
                 prev = existing.get((ev_id, fr_id), {})
+                if not prev.get("himawari_scan") or not prev.get("goes_scan"):
+                    from bluemarble.sources import find_goes, find_himawari
+                    from bluemarble.timeutil import parse_when
+
+                    t = parse_when(fr["when"], fr.get("tz", "Pacific/Honolulu"))
+                    h_t = find_himawari(t).scan_time
+                    g_t = find_goes(t).scan_time
+                    prev = {
+                        "utc": h_t.strftime("%Y-%m-%d %H:%M UTC"),
+                        "hst": to_hst(h_t).strftime("%b %-d, %Y · %-I:%M %p HST"),
+                        "himawari_scan": h_t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "goes_scan": g_t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    }
                 rec = {
                     **prev,
                     **fr,

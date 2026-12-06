@@ -18,3 +18,4 @@ scratch/
 
 # Jupyter
 .ipynb_checkpoints/
+notebooks/blue_marble_output.png

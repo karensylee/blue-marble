@@ -1,0 +1,220 @@
+{
+  "events": [
+    {
+      "id": "tsunami-warning-2025",
+      "title": "Kamchatka M8.8 Tsunami Warning",
+      "subtitle": "July 29, 2025 \u00b7 Pacific-wide warning across the Water Hemisphere",
+      "date_label": "July 29, 2025",
+      "category": "Tsunami Warning",
+      "summary": "At 1:25 p.m. HST (23:24 UTC), a magnitude 8.8 megathrust earthquake struck offshore of Russia's Kamchatka Peninsula \u2014 the strongest quake globally since 2011. The Pacific Tsunami Warning Center upgraded Hawai\u02bbi to a Tsunami Warning at 2:43 p.m. HST, civil defense sirens sounded at 3:23 p.m., and the first waves reached Kaua\u02bbi around 7:10 p.m. HST (after sunset), peaking at 1.74 m (5.7 ft) in Kahului, Maui. Because wave arrival occurred after dark, this frame captures the full sunlit Pacific at 2:40 p.m. HST \u2014 three minutes before the statewide warning \u2014 showing both Kamchatka in the upper left and Hawai\u02bbi in the center-right (with Tropical Storm Iona spinning just south of Hawai\u02bbi Island).\n",
+      "crop_label": "Hawai\u02bbi & Tropical Storm Iona (2:40 p.m. HST)",
+      "crop_lon": -157.8,
+      "crop_lat": 19.5,
+      "crop_half_km": 1500,
+      "sources": [
+        {
+          "label": "Pacific Tsunami Warning Center (PTWC)",
+          "url": "https://www.tsunami.gov/"
+        },
+        {
+          "label": "NWS Honolulu Forecast Office",
+          "url": "https://www.weather.gov/hfo/"
+        },
+        {
+          "label": "USGS Earthquake Hazards Program",
+          "url": "https://earthquake.usgs.gov/"
+        },
+        {
+          "label": "2025 Kamchatka Earthquake Overview",
+          "url": "https://en.wikipedia.org/wiki/2025_Kamchatka_earthquake"
+        }
+      ],
+      "frames": [
+        {
+          "id": "warning",
+          "label": "2:40 p.m. HST \u00b7 Warning Issued",
+          "when": "2025-07-29 14:40",
+          "tz": "Pacific/Honolulu",
+          "note": "3 minutes before PTWC upgraded Hawai\u02bbi from a Watch to a Tsunami Warning (2:43 p.m. HST).",
+          "featured": true,
+          "full_img": "img/tsunami-warning-2025_warning.jpg",
+          "crop_img": "img/tsunami-warning-2025_warning_crop.jpg",
+          "utc": "2025-07-30 00:40 UTC",
+          "hst": "Jul 29, 2025 \u00b7 2:40 PM HST",
+          "himawari_scan": "2025-07-30T00:40:00Z",
+          "goes_scan": "2025-07-30T00:40:21Z"
+        }
+      ]
+    },
+    {
+      "id": "conga-line-2026",
+      "title": "Hurricanes Lowell, Karina & Marie",
+      "subtitle": "September 1\u20134, 2026 \u00b7 The Pacific 'Conga Line' triplet",
+      "date_label": "September 1\u20134, 2026",
+      "category": "Tropical Cyclones",
+      "summary": "Fueled by warm El Ni\u00f1o Pacific waters and low wind shear, three named hurricanes \u2014 Lowell, Karina, and Marie \u2014 lined up simultaneously across the Eastern and Central Pacific in early September 2026, producing the widely shared GOES-18 \"conga line\" imagery. Lowell rapidly intensified toward Category 5 strength in the Central Pacific before later turning north toward the Hawaiian Islands in mid-September, while major Hurricane Karina churned to its east and Hurricane Marie spun near Baja California. Scrub across September 1\u20134 (all rendered at Hawai\u02bbi local noon, 22:00 UTC) to watch all three vortices march westward together.\n",
+      "crop_label": "Central & Eastern Pacific Hurricane Triplet",
+      "crop_lon": -138.0,
+      "crop_lat": 16.5,
+      "crop_half_km": 3200,
+      "sources": [
+        {
+          "label": "NOAA Central Pacific Hurricane Center",
+          "url": "https://www.nhc.noaa.gov/?cpac"
+        },
+        {
+          "label": "NWS Honolulu Forecast Office",
+          "url": "https://www.weather.gov/hfo/"
+        },
+        {
+          "label": "NOAA GOES Open Data on AWS",
+          "url": "https://registry.opendata.aws/noaa-goes/"
+        },
+        {
+          "label": "2026 Pacific Hurricane Season",
+          "url": "https://en.wikipedia.org/wiki/2026_Pacific_hurricane_season"
+        }
+      ],
+      "frames": [
+        {
+          "utc": "2026-09-01 22:00 UTC",
+          "hst": "Sep 1, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-01T22:00:00Z",
+          "goes_scan": "2026-09-01T22:00:20Z",
+          "id": "sep01",
+          "label": "Sep 1 \u00b7 12:00 p.m. HST",
+          "when": "2026-09-01 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Lowell and Karina intensify across the open Pacific while Marie organizes to the east.",
+          "full_img": "img/conga-line-2026_sep01.jpg",
+          "crop_img": "img/conga-line-2026_sep01_crop.jpg"
+        },
+        {
+          "utc": "2026-09-02 22:00 UTC",
+          "hst": "Sep 2, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-02T22:00:00Z",
+          "goes_scan": "2026-09-02T22:00:20Z",
+          "id": "sep02",
+          "label": "Sep 2 \u00b7 12:00 p.m. HST",
+          "when": "2026-09-02 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "All three systems align along the tropical Pacific corridor.",
+          "full_img": "img/conga-line-2026_sep02.jpg",
+          "crop_img": "img/conga-line-2026_sep02_crop.jpg"
+        },
+        {
+          "utc": "2026-09-03 22:00 UTC",
+          "hst": "Sep 3, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-03T22:00:00Z",
+          "goes_scan": "2026-09-03T22:00:20Z",
+          "id": "sep03",
+          "label": "Sep 3 \u00b7 12:00 p.m. HST",
+          "when": "2026-09-03 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "All three vortices spin clearly across the Eastern and Central Pacific as Lowell passes south of Hawai\u02bbi.",
+          "full_img": "img/conga-line-2026_sep03.jpg",
+          "crop_img": "img/conga-line-2026_sep03_crop.jpg"
+        },
+        {
+          "utc": "2026-09-04 22:00 UTC",
+          "hst": "Sep 4, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-04T22:00:00Z",
+          "goes_scan": "2026-09-04T22:00:20Z",
+          "id": "sep04",
+          "label": "Sep 4 \u00b7 12:00 p.m. HST",
+          "when": "2026-09-04 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Peak visual alignment: three textbook hurricane eyes (Lowell, Karina, and Marie) lined up completely inside the sunlit disk.",
+          "featured": true,
+          "full_img": "img/conga-line-2026_sep04.jpg",
+          "crop_img": "img/conga-line-2026_sep04_crop.jpg"
+        }
+      ]
+    },
+    {
+      "id": "second-kona-low-2026",
+      "title": "The Second Kona Low",
+      "subtitle": "March 19\u201324, 2026 \u00b7 Back-to-back storms & historic Hawai\u02bbi flooding",
+      "date_label": "March 19\u201324, 2026",
+      "category": "Kona Low",
+      "summary": "In March 2026, Hawai\u02bbi was hit by a rare pair of back-to-back Kona lows causing more than $1 billion in combined damages and prompting a federal major disaster declaration. After the first Kona low (March 10\u201316) left soils and watersheds completely saturated, a second surface low formed March 19\u201324 and dragged another deep plume of tropical moisture back over the islands \u2014 culminating in a stationary March 23 'rain bomb' over O\u02bbahu's M\u0101noa and P\u0101lolo valleys (2\u20134 inches/hour) and peak totals near 25 inches on Mount Ka\u02bbala. Toggle between the second Kona low frames (March 21\u201323) and the first Kona low (March 13) for comparison.\n",
+      "crop_label": "Hawai\u02bbi Islands & Kona Low Moisture Plume",
+      "crop_lon": -158.0,
+      "crop_lat": 21.5,
+      "crop_half_km": 1800,
+      "sources": [
+        {
+          "label": "NWS Honolulu Forecast Office",
+          "url": "https://www.weather.gov/hfo/"
+        },
+        {
+          "label": "NOAA GOES Open Data on AWS",
+          "url": "https://registry.opendata.aws/noaa-goes/"
+        },
+        {
+          "label": "JMA Himawari Open Data on AWS",
+          "url": "https://registry.opendata.aws/noaa-himawari/"
+        },
+        {
+          "label": "March 2026 Hawai\u02bbi Floods Overview",
+          "url": "https://en.wikipedia.org/wiki/March_2026_Hawaii_floods"
+        }
+      ],
+      "frames": [
+        {
+          "utc": "2026-03-21 22:00 UTC",
+          "hst": "Mar 21, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-21T22:00:00Z",
+          "goes_scan": "2026-03-21T22:00:21Z",
+          "id": "mar21",
+          "label": "2nd Low \u00b7 Mar 21",
+          "when": "2026-03-21 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Deep tropical moisture plume surges back over the saturated Hawaiian Islands.",
+          "full_img": "img/second-kona-low-2026_mar21.jpg",
+          "crop_img": "img/second-kona-low-2026_mar21_crop.jpg"
+        },
+        {
+          "utc": "2026-03-22 22:00 UTC",
+          "hst": "Mar 22, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-22T22:00:00Z",
+          "goes_scan": "2026-03-22T22:00:21Z",
+          "id": "mar22",
+          "label": "2nd Low \u00b7 Mar 22",
+          "when": "2026-03-22 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Broad comma-cloud shield of the second Kona low wraps directly over the island chain.",
+          "featured": true,
+          "full_img": "img/second-kona-low-2026_mar22.jpg",
+          "crop_img": "img/second-kona-low-2026_mar22_crop.jpg"
+        },
+        {
+          "utc": "2026-03-23 22:00 UTC",
+          "hst": "Mar 23, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-23T22:00:00Z",
+          "goes_scan": "2026-03-23T22:00:21Z",
+          "id": "mar23",
+          "label": "2nd Low \u00b7 Mar 23 (Rain Bomb)",
+          "when": "2026-03-23 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Day of the stationary M\u0101noa/P\u0101lolo rain bomb on O\u02bbahu as heavy convective cells stall over the islands.",
+          "full_img": "img/second-kona-low-2026_mar23.jpg",
+          "crop_img": "img/second-kona-low-2026_mar23_crop.jpg"
+        },
+        {
+          "id": "mar13",
+          "label": "Compare: 1st Low \u00b7 Mar 13",
+          "when": "2026-03-13 12:00",
+          "tz": "Pacific/Honolulu",
+          "note": "Comparison frame from the first Kona low (March 10\u201316) that saturated the islands a week earlier.",
+          "full_img": "img/second-kona-low-2026_mar13.jpg",
+          "crop_img": "img/second-kona-low-2026_mar13_crop.jpg",
+          "utc": "2026-03-13 22:00 UTC",
+          "hst": "Mar 13, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-13T22:00:00Z",
+          "goes_scan": "2026-03-13T22:00:22Z"
+        }
+      ]
+    }
+  ]
+}

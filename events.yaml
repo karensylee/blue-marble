@@ -86,13 +86,13 @@ events:
         label: "Sep 3 · 12:00 p.m. HST"
         when: "2026-09-03 12:00"
         tz: "Pacific/Honolulu"
-        note: "Peak visual alignment of Lowell, Karina, and Marie across the basin."
-        featured: true
+        note: "All three vortices spin clearly across the Eastern and Central Pacific as Lowell passes south of Hawaiʻi."
       - id: sep04
         label: "Sep 4 · 12:00 p.m. HST"
         when: "2026-09-04 12:00"
         tz: "Pacific/Honolulu"
-        note: "The triplet continues marching westward as Lowell pushes deeper into the Central Pacific."
+        note: "Peak visual alignment: three textbook hurricane eyes (Lowell, Karina, and Marie) lined up completely inside the sunlit disk."
+        featured: true
 
   - id: second-kona-low-2026
     title: "The Second Kona Low"
@@ -118,8 +118,6 @@ events:
         url: "https://www.weather.gov/hfo/"
       - label: "NOAA GOES Open Data on AWS"
         url: "https://registry.opendata.aws/noaa-goes/"
-      - label: "2026 Pacific Hurricane Season"
-        url: "https://en.wikipedia.org/wiki/2026_Pacific_hurricane_season"
       - label: "JMA Himawari Open Data on AWS"
         url: "https://registry.opendata.aws/noaa-himawari/"
       - label: "March 2026 Hawaiʻi Floods Overview"
