@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Marble · Water Hemisphere — Impactful Moments in Hawaiʻi</title>
-  <meta name="description" content="True-color full-disk Pacific Water Hemisphere composites combining Himawari-9 and GOES-18 imagery for impactful moments in Hawaiʻi." />
+  <title>Pacific Blue Marble · A Geostationary Perspective from the Pacific</title>
+  <meta name="description" content="Blue Marble–inspired true-color full-disk geostationary perspective of the Pacific Water Hemisphere combining Himawari-9 and GOES-18 for impactful moments in Hawaiʻi." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">Himawari-9 (140.7°E) + GOES-18 (137.2°W) · Near-Sided Perspective (nsper, 35,786 km · 178.25°W)</p>
+      <p class="eyebrow">Blue Marble–Inspired · A Geostationary Perspective from the Pacific</p>
       <h1>Pacific Blue Marble</h1>
       <p class="lead">
-        Full-disk, true-color satellite composites of Earth's <strong>Water Hemisphere</strong> centered over the Pacific,
-        reconstructed from public NOAA &amp; JMA geostationary archives for recent impactful moments in Hawaiʻi.
+        Inspired by Apollo 17's iconic 1972 <em>Blue Marble</em>, this gallery reconstructs a
+        <strong>geostationary perspective from 35,786 km above the Pacific</strong> — Earth's
+        <strong>Water Hemisphere</strong> — by seamlessly blending public Himawari-9 (140.7°E) and
+        GOES-18 (137.2°W) imagery across recent impactful moments in Hawaiʻi.
+        A thin yellow outline marks the eight main Hawaiian Islands even beneath storm clouds.
       </p>
       <nav class="hero-nav" aria-label="Primary">
+        <a class="pill" href="#timeline">Timeline of Events</a>
         <a class="pill" href="#tsunami-warning-2025">Jul 2025 · Tsunami Warning</a>
         <a class="pill" href="#conga-line-2026">Sep 2026 · Hurricane Conga Line</a>
         <a class="pill" href="#second-kona-low-2026">Mar 2026 · Second Kona Low</a>
+        <a class="pill pill-outline" href="#sunglint">Why the Sun Glare?</a>
         <a class="pill pill-outline" href="#about">How It's Made</a>
       </nav>
       <div class="hero-links">
@@ -33,30 +38,74 @@
   </header>
 
   <main class="container">
+    <!-- Chronological Timeline -->
+    <section id="timeline" class="timeline-section" aria-label="Timeline of Impactful Hawaiʻi Events">
+      <div class="section-heading">
+        <span class="badge">2025 – 2026</span>
+        <h2>Timeline of Impactful Moments in Hawaiʻi</h2>
+        <p>Select any milestone below to jump directly to its geostationary Pacific Blue Marble frame.</p>
+      </div>
+      <ol id="timeline-root" class="timeline-track" aria-live="polite"></ol>
+    </section>
+
+    <!-- Event Gallery -->
     <div id="events-root" class="events-stack" aria-live="polite">
       <p class="loading">Loading satellite composites…</p>
     </div>
 
+    <!-- Sun Glare / Sunglint Explanation -->
+    <section id="sunglint" class="sunglint-card">
+      <div class="sunglint-header">
+        <span class="badge badge-gold">Optical Phenomenon</span>
+        <h2>Why Is There Sun Glare on the Ocean? (Sunglint)</h2>
+      </div>
+      <div class="sunglint-grid">
+        <div>
+          <h3>Mirror-Like Reflection off the Pacific</h3>
+          <p>
+            Notice the soft silver-bronze patches glowing across the open equatorial Pacific? That is
+            <strong>sunglint</strong> — direct specular reflection of sunlight off the ocean surface straight
+            into a satellite's optical sensor, just like sunlight glittering across water at the beach.
+            Calm, glassy seas concentrate sunglint into a bright, tight spot (notice the brilliant glint near
+            the central Pacific on March 22), while choppy trade-wind waves scatter it into a wider, softer sheen.
+          </p>
+        </div>
+        <div>
+          <h3>Why Do <em>Two</em> Glare Patches Appear?</h3>
+          <p>
+            Because these Blue Marble composites blend <strong>two geostationary satellites</strong> parked
+            thousands of kilometers apart — <strong>Himawari-9</strong> at 140.7°E on the west and
+            <strong>GOES-18</strong> at 137.2°W on the east — each satellite views the sunlit Pacific from an
+            opposite angle. The mirror-reflection geometry therefore lands in a <em>different spot</em> for
+            each spacecraft, creating two symmetric sunglint patches bracketing the subsolar point around
+            Hawaiʻi midday (~22:00 UTC).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Credits -->
     <section id="about" class="about-card">
       <div class="about-header">
         <span class="badge">Methodology &amp; Credits</span>
-        <h2>How These Water Hemisphere Composites Are Made</h2>
+        <h2>How This Geostationary Pacific Blue Marble Is Made</h2>
         <p class="disclaimer">
-          <strong>Important note:</strong> Every image on this page is a <em>multi-satellite scientific composite</em>
-          blending two geostationary weather satellites, not a single photograph.
+          <strong>Important note:</strong> Inspired by NASA's 1972 Apollo 17 <em>Blue Marble</em>, every image
+          and animation on this page is a <em>multi-satellite scientific composite</em> combining two
+          geostationary weather satellites — not a single photograph.
         </p>
       </div>
 
       <div class="about-grid">
         <div>
-          <h3>Two Satellites, One Ocean Hemisphere</h3>
+          <h3>Two Satellites, One Geostationary Pacific View</h3>
           <p>
             No single operational weather satellite sits directly over the central Pacific.
             <strong>Himawari-9</strong> (operated by JMA at 140.7°E) views the Western Pacific, Australia, and Japan;
             <strong>GOES-18</strong> (NOAA's GOES-West at 137.2°W) views the Eastern Pacific, Hawaiʻi, and the Americas.
             Reprojecting both onto a single near-sided perspective (<code>nsper</code>) disk viewed from geostationary
             altitude (<strong>35,786 km</strong> above <strong>178.25°W, 0°N</strong>) reveals Earth's Water Hemisphere
-            as a continuous spacecraft view with no unseen polar gap.
+            as a continuous spacecraft view with a thin yellow outline marking the eight main Hawaiian Islands.
           </p>
         </div>
         <div>
@@ -73,7 +122,8 @@
           <h3>Generate Any Date Yourself</h3>
           <p>
             Install the open-source <code>bluemarble</code> Python package or launch the interactive Jupyter notebook to
-            render a Water Hemisphere Blue Marble for any timestamp in the Himawari-9 / GOES-18 archive — with zero API keys required.
+            render a Water Hemisphere Blue Marble (in <code>nsper</code> or <code>ortho</code>, with or without the yellow
+            Hawaiʻi outline) for any timestamp in the archive — with zero API keys required.
           </p>
           <pre class="code-snippet"><code>pip install -e .
 bluemarble "2026-03-22 12:00" --tz Pacific/Honolulu --proj nsper -o kona_low.png</code></pre>
@@ -96,7 +146,7 @@ bluemarble "2026-03-22 12:00" --tz Pacific/Honolulu --proj nsper -o kona_low.png
     <div class="container">
       <p>
         Imagery data courtesy of the Japan Meteorological Agency (JMA) and NOAA Open Data Dissemination (NODD).
-        Processed with Satpy, Pyresample, and Pyspectral.
+        Hawaiian Islands outline from Natural Earth (Public Domain). Processed with Satpy, Pyresample, and Pyspectral.
       </p>
     </div>
   </footer>
