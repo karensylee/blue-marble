@@ -42,7 +42,9 @@
           "utc": "2025-07-30 00:40 UTC",
           "hst": "Jul 29, 2025 \u00b7 2:40 PM HST",
           "himawari_scan": "2025-07-30T00:40:00Z",
-          "goes_scan": "2025-07-30T00:40:21Z"
+          "goes_scan": "2025-07-30T00:40:21Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         }
       ]
     },
@@ -77,49 +79,51 @@
       ],
       "frames": [
         {
-          "utc": "2026-09-01 22:00 UTC",
-          "hst": "Sep 1, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-09-01T22:00:00Z",
-          "goes_scan": "2026-09-01T22:00:20Z",
           "id": "sep01",
           "label": "Sep 1 \u00b7 12:00 p.m. HST",
           "when": "2026-09-01 12:00",
           "tz": "Pacific/Honolulu",
           "note": "Lowell and Karina intensify across the open Pacific while Marie organizes to the east.",
           "full_img": "img/conga-line-2026_sep01.jpg",
-          "crop_img": "img/conga-line-2026_sep01_crop.jpg"
+          "crop_img": "img/conga-line-2026_sep01_crop.jpg",
+          "utc": "2026-09-01 22:00 UTC",
+          "hst": "Sep 1, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-01T22:00:00Z",
+          "goes_scan": "2026-09-01T22:00:20Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
-          "utc": "2026-09-02 22:00 UTC",
-          "hst": "Sep 2, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-09-02T22:00:00Z",
-          "goes_scan": "2026-09-02T22:00:20Z",
           "id": "sep02",
           "label": "Sep 2 \u00b7 12:00 p.m. HST",
           "when": "2026-09-02 12:00",
           "tz": "Pacific/Honolulu",
           "note": "All three systems align along the tropical Pacific corridor.",
           "full_img": "img/conga-line-2026_sep02.jpg",
-          "crop_img": "img/conga-line-2026_sep02_crop.jpg"
+          "crop_img": "img/conga-line-2026_sep02_crop.jpg",
+          "utc": "2026-09-02 22:00 UTC",
+          "hst": "Sep 2, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-02T22:00:00Z",
+          "goes_scan": "2026-09-02T22:00:20Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
-          "utc": "2026-09-03 22:00 UTC",
-          "hst": "Sep 3, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-09-03T22:00:00Z",
-          "goes_scan": "2026-09-03T22:00:20Z",
           "id": "sep03",
           "label": "Sep 3 \u00b7 12:00 p.m. HST",
           "when": "2026-09-03 12:00",
           "tz": "Pacific/Honolulu",
           "note": "All three vortices spin clearly across the Eastern and Central Pacific as Lowell passes south of Hawai\u02bbi.",
           "full_img": "img/conga-line-2026_sep03.jpg",
-          "crop_img": "img/conga-line-2026_sep03_crop.jpg"
+          "crop_img": "img/conga-line-2026_sep03_crop.jpg",
+          "utc": "2026-09-03 22:00 UTC",
+          "hst": "Sep 3, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-03T22:00:00Z",
+          "goes_scan": "2026-09-03T22:00:20Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
-          "utc": "2026-09-04 22:00 UTC",
-          "hst": "Sep 4, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-09-04T22:00:00Z",
-          "goes_scan": "2026-09-04T22:00:20Z",
           "id": "sep04",
           "label": "Sep 4 \u00b7 12:00 p.m. HST",
           "when": "2026-09-04 12:00",
@@ -127,7 +131,13 @@
           "note": "Peak visual alignment: three textbook hurricane eyes (Lowell, Karina, and Marie) lined up completely inside the sunlit disk.",
           "featured": true,
           "full_img": "img/conga-line-2026_sep04.jpg",
-          "crop_img": "img/conga-line-2026_sep04_crop.jpg"
+          "crop_img": "img/conga-line-2026_sep04_crop.jpg",
+          "utc": "2026-09-04 22:00 UTC",
+          "hst": "Sep 4, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-09-04T22:00:00Z",
+          "goes_scan": "2026-09-04T22:00:20Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         }
       ]
     },
@@ -162,23 +172,21 @@
       ],
       "frames": [
         {
-          "utc": "2026-03-21 22:00 UTC",
-          "hst": "Mar 21, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-03-21T22:00:00Z",
-          "goes_scan": "2026-03-21T22:00:21Z",
           "id": "mar21",
           "label": "2nd Low \u00b7 Mar 21",
           "when": "2026-03-21 12:00",
           "tz": "Pacific/Honolulu",
           "note": "Deep tropical moisture plume surges back over the saturated Hawaiian Islands.",
           "full_img": "img/second-kona-low-2026_mar21.jpg",
-          "crop_img": "img/second-kona-low-2026_mar21_crop.jpg"
+          "crop_img": "img/second-kona-low-2026_mar21_crop.jpg",
+          "utc": "2026-03-21 22:00 UTC",
+          "hst": "Mar 21, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-21T22:00:00Z",
+          "goes_scan": "2026-03-21T22:00:21Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
-          "utc": "2026-03-22 22:00 UTC",
-          "hst": "Mar 22, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-03-22T22:00:00Z",
-          "goes_scan": "2026-03-22T22:00:21Z",
           "id": "mar22",
           "label": "2nd Low \u00b7 Mar 22",
           "when": "2026-03-22 12:00",
@@ -186,20 +194,28 @@
           "note": "Broad comma-cloud shield of the second Kona low wraps directly over the island chain.",
           "featured": true,
           "full_img": "img/second-kona-low-2026_mar22.jpg",
-          "crop_img": "img/second-kona-low-2026_mar22_crop.jpg"
+          "crop_img": "img/second-kona-low-2026_mar22_crop.jpg",
+          "utc": "2026-03-22 22:00 UTC",
+          "hst": "Mar 22, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-22T22:00:00Z",
+          "goes_scan": "2026-03-22T22:00:21Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
-          "utc": "2026-03-23 22:00 UTC",
-          "hst": "Mar 23, 2026 \u00b7 12:00 PM HST",
-          "himawari_scan": "2026-03-23T22:00:00Z",
-          "goes_scan": "2026-03-23T22:00:21Z",
           "id": "mar23",
           "label": "2nd Low \u00b7 Mar 23 (Rain Bomb)",
           "when": "2026-03-23 12:00",
           "tz": "Pacific/Honolulu",
           "note": "Day of the stationary M\u0101noa/P\u0101lolo rain bomb on O\u02bbahu as heavy convective cells stall over the islands.",
           "full_img": "img/second-kona-low-2026_mar23.jpg",
-          "crop_img": "img/second-kona-low-2026_mar23_crop.jpg"
+          "crop_img": "img/second-kona-low-2026_mar23_crop.jpg",
+          "utc": "2026-03-23 22:00 UTC",
+          "hst": "Mar 23, 2026 \u00b7 12:00 PM HST",
+          "himawari_scan": "2026-03-23T22:00:00Z",
+          "goes_scan": "2026-03-23T22:00:21Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         },
         {
           "id": "mar13",
@@ -212,7 +228,9 @@
           "utc": "2026-03-13 22:00 UTC",
           "hst": "Mar 13, 2026 \u00b7 12:00 PM HST",
           "himawari_scan": "2026-03-13T22:00:00Z",
-          "goes_scan": "2026-03-13T22:00:22Z"
+          "goes_scan": "2026-03-13T22:00:22Z",
+          "projection": "nsper",
+          "altitude_km": 35786.0
         }
       ]
     }

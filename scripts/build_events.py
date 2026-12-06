@@ -42,7 +42,7 @@ def main():
     p.add_argument("--config", default=str(ROOT / "events.yaml"))
     p.add_argument("--work-size", type=int, default=3072, help="Internal render size before downsampling")
     p.add_argument("--out-size", type=int, default=2048, help="Exported full-disk JPEG size")
-    p.add_argument("--proj", choices=list(SUPPORTED_PROJECTIONS), default="ortho", help="Target projection")
+    p.add_argument("--proj", choices=list(SUPPORTED_PROJECTIONS), default="nsper", help="Target projection (default nsper)")
     p.add_argument("--altitude-km", type=float, default=GEO_ALT_KM, help="Camera altitude (km) for --proj nsper")
     p.add_argument("--only", nargs="*", help="Optional event IDs to render")
     p.add_argument("--force", action="store_true", help="Re-render even if output JPEG already exists")
@@ -103,6 +103,8 @@ def main():
                     "hst": to_hst(h_t).strftime("%b %-d, %Y · %-I:%M %p HST"),
                     "himawari_scan": h_t.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "goes_scan": g_t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "projection": args.proj,
+                    "altitude_km": round(args.altitude_km, 1) if args.proj == "nsper" else None,
                 }
             else:
                 prev = existing.get((ev_id, fr_id), {})

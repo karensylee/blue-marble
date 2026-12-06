@@ -10,7 +10,7 @@
 <body>
   <header class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">Himawari-9 (140.7°E) + GOES-18 (137.2°W) · Orthographic Water Hemisphere (178.25°W)</p>
+      <p class="eyebrow">Himawari-9 (140.7°E) + GOES-18 (137.2°W) · Near-Sided Perspective (nsper, 35,786 km · 178.25°W)</p>
       <h1>Pacific Blue Marble</h1>
       <p class="lead">
         Full-disk, true-color satellite composites of Earth's <strong>Water Hemisphere</strong> centered over the Pacific,
@@ -54,8 +54,9 @@
             No single operational weather satellite sits directly over the central Pacific.
             <strong>Himawari-9</strong> (operated by JMA at 140.7°E) views the Western Pacific, Australia, and Japan;
             <strong>GOES-18</strong> (NOAA's GOES-West at 137.2°W) views the Eastern Pacific, Hawaiʻi, and the Americas.
-            Reprojecting both onto a single orthographic projection centered at their midpoint (<strong>178.25°W, 0°N</strong>)
-            reveals Earth's Water Hemisphere in full.
+            Reprojecting both onto a single near-sided perspective (<code>nsper</code>) disk viewed from geostationary
+            altitude (<strong>35,786 km</strong> above <strong>178.25°W, 0°N</strong>) reveals Earth's Water Hemisphere
+            as a continuous spacecraft view with no unseen polar gap.
           </p>
         </div>
         <div>
@@ -75,7 +76,7 @@
             render a Water Hemisphere Blue Marble for any timestamp in the Himawari-9 / GOES-18 archive — with zero API keys required.
           </p>
           <pre class="code-snippet"><code>pip install -e .
-bluemarble "2026-03-22 12:00" --tz Pacific/Honolulu -o kona_low.png</code></pre>
+bluemarble "2026-03-22 12:00" --tz Pacific/Honolulu --proj nsper -o kona_low.png</code></pre>
         </div>
         <div>
           <h3>Open Data &amp; Links</h3>
