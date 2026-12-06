@@ -1,0 +1,138 @@
+import datetime as dt
+
+import numpy as np
+import pytest
+
+from bluemarble.composite import blend_weights, satellite_zenith, stretch
+from bluemarble.sources import (
+    GOES18_SUBLON,
+    HIMAWARI_SUBLON,
+    goes_prefix,
+    goes_start_time,
+    himawari_key,
+    pick_goes_key,
+)
+from bluemarble.timeutil import UTC, candidate_slots, local_solar_noon_utc, parse_when, round_to_slot
+
+
+# ----------------------------------------------------------------- time parsing
+def test_naive_time_is_hawaii():
+    t = parse_when("2025-07-29 14:43")
+    assert t == dt.datetime(2025, 7, 30, 0, 43, tzinfo=UTC)
+
+
+def test_explicit_utc_and_offsets():
+    assert parse_when("2025-07-30T00:43Z") == dt.datetime(2025, 7, 30, 0, 43, tzinfo=UTC)
+    assert parse_when("2025-07-29T14:43-10:00") == dt.datetime(2025, 7, 30, 0, 43, tzinfo=UTC)
+    assert parse_when("2025-07-30 09:43", tz="Asia/Tokyo") == dt.datetime(2025, 7, 30, 0, 43, tzinfo=UTC)
+
+
+def test_datetime_inputs():
+    aware = dt.datetime(2026, 3, 23, 1, 0, tzinfo=UTC)
+    assert parse_when(aware) == aware
+    naive = dt.datetime(2026, 3, 22, 15, 0)
+    assert parse_when(naive) == dt.datetime(2026, 3, 23, 1, 0, tzinfo=UTC)
+    assert parse_when(naive, tz=None) == dt.datetime(2026, 3, 22, 15, 0, tzinfo=UTC)
+
+
+def test_date_only_is_solar_noon_at_centre():
+    t = parse_when("2026-09-02")
+    # 178.25 W -> noon is 11.88 h after 12 UTC -> 23:53 UTC
+    assert t.date() == dt.date(2026, 9, 2)
+    assert 23 <= t.hour <= 24
+    assert parse_when(dt.date(2026, 9, 2)) == t
+    assert local_solar_noon_utc(dt.date(2026, 1, 1), 0.0) == dt.datetime(2026, 1, 1, 12, tzinfo=UTC)
+
+
+def test_bad_input():
+    with pytest.raises(TypeError):
+        parse_when(12345)
+
+
+@pytest.mark.parametrize(
+    "given, expected",
+    [
+        ("2025-07-30T00:44:59Z", "2025-07-30T00:40:00+00:00"),
+        ("2025-07-30T00:45:00Z", "2025-07-30T00:50:00+00:00"),
+        ("2025-07-30T00:40:00Z", "2025-07-30T00:40:00+00:00"),
+        ("2025-12-31T23:56:00Z", "2026-01-01T00:00:00+00:00"),  # year rollover
+        ("2026-03-22 13:57", "2026-03-23T00:00:00+00:00"),  # HST -> next UTC day
+    ],
+)
+def test_round_to_slot(given, expected):
+    assert round_to_slot(parse_when(given)).isoformat() == expected
+
+
+def test_round_needs_aware():
+    with pytest.raises(ValueError):
+        round_to_slot(dt.datetime(2025, 1, 1))
+
+
+def test_candidate_slots_order():
+    t = dt.datetime(2025, 7, 30, 0, 41, tzinfo=UTC)
+    slots = [s.strftime("%H%M") for s in candidate_slots(t, 20)]
+    assert slots == ["0040", "0050", "0030", "0100", "0020"]
+
+
+# ----------------------------------------------------------------- S3 keys
+def test_himawari_key():
+    t = dt.datetime(2026, 3, 22, 22, 0, tzinfo=UTC)
+    assert himawari_key(t, "B03", 1) == (
+        "noaa-himawari9/AHI-L1b-FLDK/2026/03/22/2200/HS_H09_20260322_2200_B03_FLDK_R05_S0110.DAT.bz2"
+    )
+    assert himawari_key(t, "B13", 10).endswith("_B13_FLDK_R20_S1010.DAT.bz2")
+
+
+def test_goes_prefix_uses_day_of_year():
+    t = dt.datetime(2025, 7, 30, 0, 40, tzinfo=UTC)
+    assert goes_prefix(t) == "noaa-goes18/ABI-L2-MCMIPF/2025/211/00/"
+
+
+def test_goes_start_time_and_pick():
+    keys = [
+        "noaa-goes18/ABI-L2-MCMIPF/2025/211/00/OR_ABI-L2-MCMIPF-M6_G18_s20252110030218_e20252110039538_c1.nc",
+        "noaa-goes18/ABI-L2-MCMIPF/2025/211/00/OR_ABI-L2-MCMIPF-M6_G18_s20252110040218_e20252110049538_c1.nc",
+    ]
+    assert goes_start_time(keys[1]) == dt.datetime(2025, 7, 30, 0, 40, 21, tzinfo=UTC)
+    assert pick_goes_key(keys, dt.datetime(2025, 7, 30, 0, 40, tzinfo=UTC)) == keys[1]
+    assert pick_goes_key(keys, dt.datetime(2025, 7, 30, 0, 50, tzinfo=UTC)) is None
+
+
+# ----------------------------------------------------------------- geometry / blending
+def test_satellite_zenith():
+    assert satellite_zenith(np.array([HIMAWARI_SUBLON]), np.array([0.0]), HIMAWARI_SUBLON)[0] == pytest.approx(0)
+    assert np.isnan(satellite_zenith(np.array([HIMAWARI_SUBLON + 100]), np.array([0.0]), HIMAWARI_SUBLON)[0])
+    v = satellite_zenith(np.array([-157.8]), np.array([20.8]), GOES18_SUBLON)[0]
+    assert 25 < v < 35  # Hawaii from GOES-West
+
+
+def test_blend_weights_sum_to_one():
+    rng = np.random.default_rng(0)
+    a = rng.uniform(0, 80, (50, 50))
+    b = rng.uniform(0, 80, (50, 50))
+    a[0, :10] = np.nan
+    b[1, :10] = np.nan
+    a[2, :5] = b[2, :5] = np.nan
+    wa, wb = blend_weights(a, b)
+    seen = np.isfinite(a) | np.isfinite(b)
+    np.testing.assert_allclose((wa + wb)[seen], 1.0)
+    assert np.all(wa[0, :10] == 0) and np.all(wb[1, :10] == 0)
+    assert np.all(np.isnan(wa[2, :5]))
+    # the satellite seeing the pixel more directly gets more weight
+    assert np.all(wa[np.isfinite(a) & np.isfinite(b) & (a < b)] > 0.5)
+
+
+def test_blend_crossover_at_midpoint():
+    lons = np.linspace(170, 200, 301)
+    lons = np.where(lons > 180, lons - 360, lons)
+    lat = np.zeros_like(lons)
+    wh, _ = blend_weights(satellite_zenith(lons, lat, HIMAWARI_SUBLON), satellite_zenith(lons, lat, GOES18_SUBLON))
+    mid = lons[np.argmin(np.abs(wh - 0.5))]
+    assert mid == pytest.approx(-178.25, abs=0.2)
+
+
+def test_stretch_range_and_monotonic():
+    x = np.linspace(-10, 150, 200)
+    y = stretch(x)
+    assert y.min() == 0 and y.max() == pytest.approx(1)
+    assert np.all(np.diff(y) >= 0)
