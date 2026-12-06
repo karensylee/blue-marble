@@ -13,6 +13,8 @@ from bluemarble.composite import (
     stretch,
     target_area,
 )
+from bluemarble.gif import save_gif
+from bluemarble.hawaii import HAWAII_COASTLINES, draw_hawaii_outline, project_hawaii_polylines
 from bluemarble.sources import (
     GOES18_SUBLON,
     HIMAWARI_SUBLON,
@@ -178,7 +180,37 @@ def test_nsper_validation():
 
 
 def test_cli_nsper_args():
-    args = build_parser().parse_args(["2026-09-04 12:00", "--proj", "nsper", "--altitude-km", "29400", "--size", "1024"])
+    args = build_parser().parse_args(
+        ["2026-09-04 12:00", "--proj", "nsper", "--altitude-km", "29400", "--size", "1024", "--no-hawaii-outline"]
+    )
     assert args.proj == "nsper"
     assert args.altitude_km == pytest.approx(29400.0)
     assert args.size == 1024
+    assert args.no_hawaii_outline is True
+
+
+def test_hawaii_outline_draws_yellow_pixels():
+    assert len(HAWAII_COASTLINES) == 8
+    area = target_area(size=600, projection="nsper")
+    polys = project_hawaii_polylines(area)
+    assert len(polys) == 8
+    black = np.zeros((600, 600, 3), dtype=np.float32)
+    out = draw_hawaii_outline(black, area, width=1.4)
+    assert out.shape == black.shape
+    yellow = (out[..., 0] > 0.3) & (out[..., 1] > 0.25) & (out[..., 0] > out[..., 2] * 2)
+    assert yellow.sum() > 20
+
+
+def test_save_gif_creates_multiframe_gif(tmp_path):
+    from PIL import Image
+
+    imgs = [
+        Image.fromarray(np.full((120, 120, 3), 20, dtype=np.uint8)),
+        Image.fromarray(np.full((120, 120, 3), 180, dtype=np.uint8)),
+    ]
+    out = save_gif(imgs, tmp_path / "anim.gif", labels=["Frame 1", "Frame 2"], size=100, duration_ms=500)
+    assert out.exists() and out.stat().st_size > 1000
+    with Image.open(out) as im:
+        assert im.is_animated
+        assert im.n_frames == 2
+        assert im.size == (100, 100)

@@ -35,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--night", choices=["ir", "black", "none"], default="ir")
     p.add_argument("--no-match", action="store_true", help="Skip GOES->Himawari color matching")
     p.add_argument("--no-glow", action="store_true", help="Skip limb glow")
+    p.add_argument("--no-hawaii-outline", action="store_true", help="Omit thin yellow Hawaiian Islands outline")
     p.add_argument("--search", type=int, default=30, help="Minutes to search either side for scans")
     p.add_argument("-o", "--out", default=None, help="Output image (default bluemarble_<UTC>.png)")
     p.add_argument("-v", "--verbose", action="store_true")
@@ -59,6 +60,7 @@ def main(argv=None):
         night=a.night,
         match_colors=not a.no_match,
         glow=not a.no_glow,
+        outline_hawaii=not a.no_hawaii_outline,
         search_minutes=a.search,
     )
     out = a.out or f"bluemarble_{comp.himawari_time:%Y%m%dT%H%MZ}.png"

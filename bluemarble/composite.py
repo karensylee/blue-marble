@@ -32,6 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .hawaii import draw_hawaii_outline, draw_hawaii_outline_image
 from .sources import GOES18_SUBLON, HIMAWARI_SUBLON, Granule, fetch_pair
 from .timeutil import DEFAULT_CENTER_LON, DEFAULT_TZ, parse_when, to_hst
 
@@ -356,12 +357,16 @@ class Composite:
     def to_uint8(self) -> np.ndarray:
         return (np.clip(self.rgb, 0, 1) * 255 + 0.5).astype(np.uint8)
 
-    def save(self, path, size: int | None = None, quality: int = 90):
+    def save(self, path, size: int | None = None, quality: int = 90, outline_hawaii: bool | None = None):
         from PIL import Image
 
-        img = Image.fromarray(self.to_uint8())
+        use_outline = self.parts.get("outline_hawaii", False) if outline_hawaii is None else outline_hawaii
+        base = self.parts.get("clean_rgb", self.rgb) if use_outline else self.rgb
+        img = Image.fromarray((np.clip(base, 0, 1) * 255 + 0.5).astype(np.uint8))
         if size and size != img.width:
             img = img.resize((size, size), Image.LANCZOS)
+        if use_outline:
+            img = draw_hawaii_outline_image(img, self.area, width=1.4)
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         kw = {"quality": quality} if path.suffix.lower() in (".jpg", ".jpeg", ".webp") else {"optimize": True}
@@ -372,14 +377,41 @@ class Composite:
         col, row = self.area.get_array_indices_from_lonlat(lon, lat)
         return int(col), int(row)
 
-    def crop(self, lon: float = HAWAII[0], lat: float = HAWAII[1], half_width_km: float = 1200.0) -> np.ndarray:
-        """Square crop ``(H, W, 3)`` around ``(lon, lat)`` — e.g. a Hawaiʻi zoom."""
+    def _crop_box(self, lon: float, lat: float, half_width_km: float) -> tuple[int, int, int, int]:
         col, row = self.lonlat_to_pixel(lon, lat)
         px_km = self.area.pixel_size_x / 1000.0
         h = int(half_width_km / px_km)
         r0, r1 = max(row - h, 0), min(row + h, self.area.height)
         c0, c1 = max(col - h, 0), min(col + h, self.area.width)
+        return c0, r0, c1, r1
+
+    def crop(self, lon: float = HAWAII[0], lat: float = HAWAII[1], half_width_km: float = 1200.0) -> np.ndarray:
+        """Square crop ``(H, W, 3)`` around ``(lon, lat)`` — e.g. a Hawaiʻi zoom."""
+        c0, r0, c1, r1 = self._crop_box(lon, lat, half_width_km)
         return self.rgb[r0:r1, c0:c1]
+
+    def crop_image(
+        self,
+        lon: float = HAWAII[0],
+        lat: float = HAWAII[1],
+        half_width_km: float = 1200.0,
+        *,
+        size: int = 900,
+        outline_hawaii: bool | None = None,
+    ):
+        """Return a crisp PIL crop around ``(lon, lat)`` with optional thin yellow Hawaiian Islands outline."""
+        from PIL import Image
+
+        use_outline = self.parts.get("outline_hawaii", False) if outline_hawaii is None else outline_hawaii
+        c0, r0, c1, r1 = self._crop_box(lon, lat, half_width_km)
+        base = self.parts.get("clean_rgb", self.rgb) if use_outline else self.rgb
+        arr = base[r0:r1, c0:c1]
+        img = Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8))
+        if size and (img.width != size or img.height != size):
+            img = img.resize((size, size), Image.LANCZOS)
+        if use_outline:
+            img = draw_hawaii_outline_image(img, self.area, crop_box=(c0, r0, c1, r1), width=1.6)
+        return img
 
     def show(self, ax=None, mark_hawaii: bool = True, coastlines: bool = False, title: bool = True):
         import matplotlib.pyplot as plt
@@ -565,6 +597,7 @@ def make_blue_marble(
     night: str = "ir",
     match_colors: bool = True,
     glow: bool = True,
+    outline_hawaii: bool = True,
     search_minutes: int = 30,
     out=None,
     verbose: bool = True,
@@ -615,6 +648,10 @@ def make_blue_marble(
         night=night, match_colors=match_colors, glow=glow,
         vza_h=vza_h, vza_g=vza_g, sza=sza,
     )
+    parts["clean_rgb"] = rgb
+    parts["outline_hawaii"] = outline_hawaii
+    if outline_hawaii:
+        rgb = draw_hawaii_outline(rgb, area, width=1.4)
     comp = Composite(rgb, area, t, hgran.scan_time, ggran.scan_time, parts)
     if verbose:
         print(

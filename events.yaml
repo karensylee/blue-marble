@@ -1,9 +1,39 @@
 # Impactful Pacific & Hawaiʻi weather and geophysical moments rendered as
-# Himawari-9 + GOES-18 "Blue Marble" Water Hemisphere composites.
-#
-# All timestamps default to Pacific/Honolulu (HST, UTC-10) unless otherwise noted.
-# Daylight frames near Hawaiʻi local solar noon (~12:00 HST / 22:00 UTC) are used
-# except where an event's defining moment occurred later in the afternoon.
+# Blue Marble–inspired geostationary perspective (nsper, 35,786 km) composites
+# combining Himawari-9 and GOES-18 imagery, with a thin yellow outline of the
+# Hawaiian Islands.
+
+timeline:
+  - date: "Jul 29, 2025 · 1:25 PM HST"
+    title: "M8.8 Kamchatka Megathrust Earthquake"
+    detail: "Strongest earthquake globally since 2011 strikes offshore Kamchatka (23:24 UTC), launching a Pacific-wide tsunami."
+    event_id: tsunami-warning-2025
+    frame_id: quake
+    tag: "Tsunami"
+  - date: "Jul 29, 2025 · 2:43 PM HST"
+    title: "Statewide Tsunami Warning & Sirens"
+    detail: "PTWC upgrades Hawaiʻi to a Tsunami Warning (sirens at 3:23 p.m.); coastal evacuations unfold under afternoon sun before waves arrive around 7:10 p.m. HST (up to 1.74 m in Kahului)."
+    event_id: tsunami-warning-2025
+    frame_id: warning
+    tag: "Tsunami"
+  - date: "Mar 10–16, 2026"
+    title: "First Kona Low Saturates the Islands"
+    detail: "A slow-moving Kona low stalls northwest of Hawaiʻi, breaking daily rainfall records with 60–75 mph gusts and leaving watersheds completely saturated."
+    event_id: second-kona-low-2026
+    frame_id: mar13
+    tag: "Kona Low"
+  - date: "Mar 19–24, 2026"
+    title: "Second Kona Low & Mar 23 Mānoa/Pālolo 'Rain Bomb'"
+    detail: "A second Kona low pulls tropical moisture back over soaked ground, culminating in 2–4 in/hr downpours on Oʻahu, ~25 in on Mt. Kaʻala, >$1B combined damages, and an April 7 federal disaster declaration."
+    event_id: second-kona-low-2026
+    frame_id: mar23
+    tag: "Kona Low"
+  - date: "Sep 1–4, 2026"
+    title: "Hurricanes Lowell, Karina & Marie 'Conga Line'"
+    detail: "El Niño warmth fuels a rare simultaneous triplet of Pacific hurricanes marching west in formation; Category 5 Lowell later turns north and impacts Kauaʻi & Niʻihau in mid-September."
+    event_id: conga-line-2026
+    frame_id: sep04
+    tag: "Hurricanes"
 
 events:
   - id: tsunami-warning-2025
@@ -17,15 +47,17 @@ events:
       since 2011. The Pacific Tsunami Warning Center upgraded Hawaiʻi to a
       Tsunami Warning at 2:43 p.m. HST, civil defense sirens sounded at
       3:23 p.m., and the first waves reached Kauaʻi around 7:10 p.m. HST (after
-      sunset), peaking at 1.74 m (5.7 ft) in Kahului, Maui. Because wave arrival
-      occurred after dark, this frame captures the full sunlit Pacific at
-      2:40 p.m. HST — three minutes before the statewide warning — showing both
-      Kamchatka in the upper left and Hawaiʻi in the center-right (with Tropical
-      Storm Iona spinning just south of Hawaiʻi Island).
-    crop_label: "Hawaiʻi & Tropical Storm Iona (2:40 p.m. HST)"
+      sunset), peaking at 1.74 m (5.7 ft) in Kahului, Maui. Step through four
+      afternoon geostationary frames (1:30–4:30 p.m. HST) — or play the
+      animated GIF — as daylight sweeps west across the sunlit Pacific while the
+      tsunami races from Kamchatka toward Hawaiʻi (with Tropical Storm Iona
+      spinning just south of Hawaiʻi Island).
+    crop_label: "Hawaiʻi & Tropical Storm Iona"
     crop_lon: -157.8
     crop_lat: 19.5
     crop_half_km: 1500
+    gif_frames: [quake, warning, sirens, afternoon]
+    gif_duration_ms: 950
     sources:
       - label: "Pacific Tsunami Warning Center (PTWC)"
         url: "https://www.tsunami.gov/"
@@ -36,12 +68,27 @@ events:
       - label: "2025 Kamchatka Earthquake Overview"
         url: "https://en.wikipedia.org/wiki/2025_Kamchatka_earthquake"
     frames:
+      - id: quake
+        label: "1:30 p.m. HST · Quake"
+        when: "2025-07-29 13:30"
+        tz: "Pacific/Honolulu"
+        note: "Minutes after the 1:25 p.m. HST (23:24 UTC) M8.8 earthquake off Kamchatka (upper left)."
       - id: warning
-        label: "2:40 p.m. HST · Warning Issued"
+        label: "2:40 p.m. HST · Warning"
         when: "2025-07-29 14:40"
         tz: "Pacific/Honolulu"
         note: "3 minutes before PTWC upgraded Hawaiʻi from a Watch to a Tsunami Warning (2:43 p.m. HST)."
         featured: true
+      - id: sirens
+        label: "3:30 p.m. HST · Sirens"
+        when: "2025-07-29 15:30"
+        tz: "Pacific/Honolulu"
+        note: "Minutes after civil defense sirens sounded statewide at 3:23 p.m. HST."
+      - id: afternoon
+        label: "4:30 p.m. HST · Evacuations"
+        when: "2025-07-29 16:30"
+        tz: "Pacific/Honolulu"
+        note: "Late-afternoon evacuations underway as the evening terminator advances from the east; waves arrive after dark (~7:10 p.m. HST)."
 
   - id: conga-line-2026
     title: "Hurricanes Lowell, Karina & Marie"
@@ -57,11 +104,14 @@ events:
       north toward the Hawaiian Islands in mid-September, while major Hurricane
       Karina churned to its east and Hurricane Marie spun near Baja California.
       Scrub across September 1–4 (all rendered at Hawaiʻi local noon, 22:00 UTC)
-      to watch all three vortices march westward together.
+      or play the animated GIF to watch all three vortices march westward past
+      the outlined Hawaiian Islands.
     crop_label: "Central & Eastern Pacific Hurricane Triplet"
     crop_lon: -138.0
     crop_lat: 16.5
     crop_half_km: 3200
+    gif_frames: [sep01, sep02, sep03, sep04]
+    gif_duration_ms: 900
     sources:
       - label: "NOAA Central Pacific Hurricane Center"
         url: "https://www.nhc.noaa.gov/?cpac"
@@ -108,11 +158,14 @@ events:
       the islands — culminating in a stationary March 23 'rain bomb' over
       Oʻahu's Mānoa and Pālolo valleys (2–4 inches/hour) and peak totals near
       25 inches on Mount Kaʻala. Toggle between the second Kona low frames
-      (March 21–23) and the first Kona low (March 13) for comparison.
+      (March 21–23), play the animated GIF, or compare against the first Kona
+      low (March 13).
     crop_label: "Hawaiʻi Islands & Kona Low Moisture Plume"
     crop_lon: -158.0
     crop_lat: 21.5
     crop_half_km: 1800
+    gif_frames: [mar21, mar22, mar23]
+    gif_duration_ms: 1000
     sources:
       - label: "NWS Honolulu Forecast Office"
         url: "https://www.weather.gov/hfo/"
@@ -132,7 +185,7 @@ events:
         label: "2nd Low · Mar 22"
         when: "2026-03-22 12:00"
         tz: "Pacific/Honolulu"
-        note: "Broad comma-cloud shield of the second Kona low wraps directly over the island chain."
+        note: "Broad comma-cloud shield of the second Kona low wraps directly over the outlined island chain."
         featured: true
       - id: mar23
         label: "2nd Low · Mar 23 (Rain Bomb)"

@@ -1,7 +1,18 @@
 """Pacific Blue Marble: Himawari-9 + GOES-18 full-disk true-color composites."""
 
 from .composite import Composite, blend, make_blue_marble, target_area
+from .gif import save_gif
+from .hawaii import draw_hawaii_outline
 from .timeutil import parse_when, round_to_slot
 
-__all__ = ["Composite", "blend", "make_blue_marble", "parse_when", "round_to_slot", "target_area"]
+__all__ = [
+    "Composite",
+    "blend",
+    "draw_hawaii_outline",
+    "make_blue_marble",
+    "parse_when",
+    "round_to_slot",
+    "save_gif",
+    "target_area",
+]
 __version__ = "0.1.0"
