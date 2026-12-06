@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -92,4 +95,81 @@ def save_gif(
         optimize=True,
         disposal=2,
     )
+    return out
+
+
+def save_mp4(
+    images: list[Image.Image | Path | str],
+    path: Path | str,
+    *,
+    labels: list[str] | None = None,
+    size: int = 1024,
+    hold_s: float = 0.7,
+    fade_s: float = 0.2,
+    pause_last_s: float = 1.4,
+    fps: int = 30,
+    crf: int = 20,
+) -> Path:
+    """Encode a list of frames into a browser-ready H.264 MP4 with optional smooth dissolves.
+
+    Uses ``ffmpeg`` (``libx264``, ``yuv420p``, ``+faststart``) for true 24-bit color
+    and instant web autoplay.
+    """
+    if not images:
+        raise ValueError("save_mp4 needs at least one frame")
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg is required to encode MP4 videos")
+
+    # Even dimensions are required by yuv420p
+    if size and size % 2:
+        size += 1
+
+    out = Path(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        pngs: list[Path] = []
+        for idx, item in enumerate(images):
+            im = Image.open(item).convert("RGB") if isinstance(item, (str, Path)) else item.convert("RGB")
+            if size and (im.width != size or im.height != size):
+                im = im.resize((size, size), Image.LANCZOS)
+            if labels and idx < len(labels) and labels[idx]:
+                im = _add_label(im, labels[idx])
+            p = tmp_dir / f"frame_{idx:03d}.png"
+            im.save(p)
+            pngs.append(p)
+
+        n = len(pngs)
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        if n == 1 or fade_s <= 0:
+            for p in pngs:
+                cmd += ["-loop", "1", "-t", f"{hold_s:.3f}", "-i", str(p)]
+            concat = "".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0,format=yuv420p[v]"
+            cmd += ["-filter_complex", concat, "-map", "[v]"]
+        else:
+            # Each clip lasts hold_s + fade_s (last clip lasts pause_last_s + fade_s) so xfade overlaps cleanly
+            for i, p in enumerate(pngs):
+                dur = (pause_last_s if i == n - 1 else hold_s) + fade_s
+                cmd += ["-loop", "1", "-t", f"{dur:.3f}", "-framerate", str(fps), "-i", str(p)]
+            filters = []
+            prev = "[0:v]"
+            offset = 0.0
+            for i in range(1, n):
+                offset += hold_s
+                nxt = f"[v{i}]" if i < n - 1 else "[vout]"
+                filters.append(f"{prev}[{i}:v]xfade=transition=fade:duration={fade_s:.3f}:offset={offset:.3f}{nxt}")
+                prev = nxt
+            filters.append("[vout]format=yuv420p[v]")
+            cmd += ["-filter_complex", ";".join(filters), "-map", "[v]"]
+
+        cmd += [
+            "-c:v", "libx264",
+            "-preset", "slow",
+            "-crf", str(crf),
+            "-r", str(fps),
+            "-movflags", "+faststart",
+            str(out),
+        ]
+        subprocess.run(cmd, check=True)
     return out

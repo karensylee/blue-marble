@@ -13,7 +13,7 @@ from bluemarble.composite import (
     stretch,
     target_area,
 )
-from bluemarble.gif import save_gif
+from bluemarble.gif import save_gif, save_mp4
 from bluemarble.hawaii import HAWAII_COASTLINES, draw_hawaii_outline, project_hawaii_polylines
 from bluemarble.sources import (
     GOES18_SUBLON,
@@ -214,3 +214,20 @@ def test_save_gif_creates_multiframe_gif(tmp_path):
         assert im.is_animated
         assert im.n_frames == 2
         assert im.size == (100, 100)
+
+
+def test_save_mp4_creates_playable_video(tmp_path):
+    import shutil
+
+    from PIL import Image
+
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    imgs = [
+        Image.fromarray(np.full((128, 128, 3), 30, dtype=np.uint8)),
+        Image.fromarray(np.full((128, 128, 3), 160, dtype=np.uint8)),
+        Image.fromarray(np.full((128, 128, 3), 90, dtype=np.uint8)),
+    ]
+    out = save_mp4(imgs, tmp_path / "anim.mp4", labels=["F1", "F2", "F3"], size=128, hold_s=0.4, fade_s=0.15, fps=15)
+    assert out.exists() and out.stat().st_size > 1000
+    assert out.read_bytes()[4:8] == b"ftyp"

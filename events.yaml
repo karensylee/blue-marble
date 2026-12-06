@@ -28,9 +28,9 @@ timeline:
     event_id: second-kona-low-2026
     frame_id: mar23
     tag: "Kona Low"
-  - date: "Sep 1–4, 2026"
+  - date: "Aug 30 – Sep 10, 2026"
     title: "Hurricanes Lowell, Karina & Marie 'Conga Line'"
-    detail: "El Niño warmth fuels a rare simultaneous triplet of Pacific hurricanes marching west in formation; Category 5 Lowell later turns north and impacts Kauaʻi & Niʻihau in mid-September."
+    detail: "El Niño warmth fuels a 12-day parade of three simultaneous Pacific hurricanes marching west in formation past Hawaiʻi (peaking Sep 1–4)."
     event_id: conga-line-2026
     frame_id: sep04
     tag: "Hurricanes"
@@ -92,26 +92,25 @@ events:
 
   - id: conga-line-2026
     title: "Hurricanes Lowell, Karina & Marie"
-    subtitle: "September 1–4, 2026 · The Pacific 'Conga Line' triplet"
-    date_label: "September 1–4, 2026"
+    subtitle: "August 30 – September 10, 2026 · Extended 12-day Pacific 'Conga Line' sequence"
+    date_label: "Aug 30 – Sep 10, 2026"
     category: "Tropical Cyclones"
     summary: >
       Fueled by warm El Niño Pacific waters and low wind shear, three named
       hurricanes — Lowell, Karina, and Marie — lined up simultaneously across
       the Eastern and Central Pacific in early September 2026, producing the
-      widely shared GOES-18 "conga line" imagery. Lowell rapidly intensified
-      toward Category 5 strength in the Central Pacific before later turning
-      north toward the Hawaiian Islands in mid-September, while major Hurricane
-      Karina churned to its east and Hurricane Marie spun near Baja California.
-      Scrub across September 1–4 (all rendered at Hawaiʻi local noon, 22:00 UTC)
-      or play the animated GIF to watch all three vortices march westward past
-      the outlined Hawaiian Islands.
+      widely shared GOES-18 "conga line" imagery. This extended 12-day midday
+      sequence (August 30 through September 10, all at 12:00 p.m. HST / 22:00 UTC)
+      tracks the full parade from spin-up through peak three-eye alignment
+      (September 1–4) as all three vortices march westward past the yellow-outlined
+      Hawaiian Islands.
     crop_label: "Central & Eastern Pacific Hurricane Triplet"
-    crop_lon: -138.0
-    crop_lat: 16.5
-    crop_half_km: 3200
-    gif_frames: [sep01, sep02, sep03, sep04]
-    gif_duration_ms: 900
+    crop_lon: -143.0
+    crop_lat: 17.5
+    crop_half_km: 3400
+    gif_frames: [aug30, aug31, sep01, sep02, sep03, sep04, sep05, sep06, sep07, sep08, sep09, sep10]
+    gif_duration_ms: 750
+    mp4: true
     sources:
       - label: "NOAA Central Pacific Hurricane Center"
         url: "https://www.nhc.noaa.gov/?cpac"
@@ -122,27 +121,67 @@ events:
       - label: "2026 Pacific Hurricane Season"
         url: "https://en.wikipedia.org/wiki/2026_Pacific_hurricane_season"
     frames:
+      - id: aug30
+        label: "Aug 30"
+        when: "2026-08-30 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Lowell and Karina strengthen over the warm Eastern Pacific as tropical moisture builds further east."
+      - id: aug31
+        label: "Aug 31"
+        when: "2026-08-31 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Lowell advances toward the Central Pacific with Karina trailing behind; Marie begins organizing near Mexico."
       - id: sep01
-        label: "Sep 1 · 12:00 p.m. HST"
+        label: "Sep 1"
         when: "2026-09-01 12:00"
         tz: "Pacific/Honolulu"
-        note: "Lowell and Karina intensify across the open Pacific while Marie organizes to the east."
+        note: "Lowell and Karina display crisp eyes while Marie coalesces off Baja California."
       - id: sep02
-        label: "Sep 2 · 12:00 p.m. HST"
+        label: "Sep 2"
         when: "2026-09-02 12:00"
         tz: "Pacific/Honolulu"
         note: "All three systems align along the tropical Pacific corridor."
       - id: sep03
-        label: "Sep 3 · 12:00 p.m. HST"
+        label: "Sep 3"
         when: "2026-09-03 12:00"
         tz: "Pacific/Honolulu"
         note: "All three vortices spin clearly across the Eastern and Central Pacific as Lowell passes south of Hawaiʻi."
       - id: sep04
-        label: "Sep 4 · 12:00 p.m. HST"
+        label: "Sep 4"
         when: "2026-09-04 12:00"
         tz: "Pacific/Honolulu"
         note: "Peak visual alignment: three textbook hurricane eyes (Lowell, Karina, and Marie) lined up completely inside the sunlit disk."
         featured: true
+      - id: sep05
+        label: "Sep 5"
+        when: "2026-09-05 12:00"
+        tz: "Pacific/Honolulu"
+        note: "The hurricane train continues westward as Lowell pushes southwest of Hawaiʻi and Karina approaches the Central Pacific."
+      - id: sep06
+        label: "Sep 6"
+        when: "2026-09-06 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Karina and Marie follow Lowell's westward wake across open Pacific waters."
+      - id: sep07
+        label: "Sep 7"
+        when: "2026-09-07 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Mid-sequence evolution as the lead vortices shift deeper into the central basin."
+      - id: sep08
+        label: "Sep 8"
+        when: "2026-09-08 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Broad spiral outflow bands span thousands of kilometers south and east of the Hawaiian Islands."
+      - id: sep09
+        label: "Sep 9"
+        when: "2026-09-09 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Storm systems curve poleward across the central Pacific as shear begins reshaping the outer rainbands."
+      - id: sep10
+        label: "Sep 10"
+        when: "2026-09-10 12:00"
+        tz: "Pacific/Honolulu"
+        note: "Day 12 of the midday Pacific sequence as the September hurricane parade wraps up across the basin."
 
   - id: second-kona-low-2026
     title: "The Second Kona Low"

@@ -8,6 +8,72 @@
 
   const eventControllers = new Map();
 
+  // Synchronized Hero Teaser Video Controls (Speedy-Splat style autoplay)
+  const vFull = document.getElementById("teaser-full");
+  const vCrop = document.getElementById("teaser-crop");
+  const toggleBtn = document.getElementById("teaser-toggle");
+  const restartBtn = document.getElementById("teaser-restart");
+  const speedBtns = document.querySelectorAll(".speed-btn");
+
+  if (vFull && vCrop) {
+    const videos = [vFull, vCrop];
+
+    function syncPlay() {
+      const t = vFull.currentTime;
+      vCrop.currentTime = t;
+      videos.forEach((v) => v.play().catch(() => {}));
+      if (toggleBtn) {
+        toggleBtn.textContent = "⏸ Pause";
+        toggleBtn.classList.add("active");
+      }
+    }
+
+    function syncPause() {
+      videos.forEach((v) => v.pause());
+      if (toggleBtn) {
+        toggleBtn.textContent = "▶ Play";
+        toggleBtn.classList.remove("active");
+      }
+    }
+
+    function toggleBoth() {
+      if (vFull.paused) syncPlay();
+      else syncPause();
+    }
+
+    videos.forEach((v) => v.addEventListener("click", toggleBoth));
+    if (toggleBtn) toggleBtn.addEventListener("click", toggleBoth);
+    if (restartBtn) {
+      restartBtn.addEventListener("click", () => {
+        videos.forEach((v) => {
+          v.currentTime = 0;
+        });
+        syncPlay();
+      });
+    }
+    speedBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rate = Number(btn.dataset.rate || "1");
+        videos.forEach((v) => {
+          v.playbackRate = rate;
+        });
+        speedBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // Keep crop locked to full-disk whenever the loop wraps
+    vFull.addEventListener("seeking", () => {
+      if (Math.abs(vCrop.currentTime - vFull.currentTime) > 0.15) {
+        vCrop.currentTime = vFull.currentTime;
+      }
+    });
+    vFull.addEventListener("timeupdate", () => {
+      if (!vFull.paused && Math.abs(vCrop.currentTime - vFull.currentTime) > 0.25) {
+        vCrop.currentTime = vFull.currentTime;
+      }
+    });
+  }
+
   function openLightbox(src, caption) {
     lbImg.src = src;
     lbImg.alt = caption;

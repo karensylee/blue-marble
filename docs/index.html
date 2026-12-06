@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pacific Blue Marble · A Geostationary Perspective from the Pacific</title>
   <meta name="description" content="Blue Marble–inspired true-color full-disk geostationary perspective of the Pacific Water Hemisphere combining Himawari-9 and GOES-18 for impactful moments in Hawaiʻi." />
+  <link rel="preload" href="img/conga-line-2026_sep04.jpg" as="image" fetchpriority="high" />
+  <link rel="preload" href="img/conga-line-2026_sep04_crop.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -22,7 +24,7 @@
       <nav class="hero-nav" aria-label="Primary">
         <a class="pill" href="#timeline">Timeline of Events</a>
         <a class="pill" href="#tsunami-warning-2025">Jul 2025 · Tsunami Warning</a>
-        <a class="pill" href="#conga-line-2026">Sep 2026 · Hurricane Conga Line</a>
+        <a class="pill" href="#conga-line-2026">Aug–Sep 2026 · Hurricane Conga Line</a>
         <a class="pill" href="#second-kona-low-2026">Mar 2026 · Second Kona Low</a>
         <a class="pill pill-outline" href="#sunglint">Why the Sun Glare?</a>
         <a class="pill pill-outline" href="#about">How It's Made</a>
@@ -36,6 +38,63 @@
       </div>
     </div>
   </header>
+
+  <!-- Autoplay Hero Teaser (Speedy-Splat style) -->
+  <section class="hero-teaser" aria-label="Hurricanes Lowell, Karina and Marie 12-day geostationary time-lapse">
+    <div class="container">
+      <div class="teaser-card">
+        <div class="teaser-grid">
+          <figure class="teaser-pane">
+            <video
+              id="teaser-full"
+              class="teaser-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="img/conga-line-2026_sep04.jpg"
+              aria-label="Full Pacific Water Hemisphere 12-day animation of Hurricanes Lowell, Karina and Marie"
+            >
+              <source src="img/conga-line-2026.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Full Pacific Water Hemisphere · Himawari-9 + GOES-18 (<code>nsper</code>, 35,786 km)</figcaption>
+          </figure>
+          <figure class="teaser-pane">
+            <video
+              id="teaser-crop"
+              class="teaser-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="img/conga-line-2026_sep04_crop.jpg"
+              aria-label="Regional zoom 12-day animation of Hurricanes Lowell, Karina and Marie passing Hawaii"
+            >
+              <source src="img/conga-line-2026_crop.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Central &amp; Eastern Pacific Zoom · Lowell, Karina &amp; Marie passing Hawaiʻi</figcaption>
+          </figure>
+        </div>
+        <div class="teaser-bar">
+          <div class="teaser-caption">
+            <span class="badge">12-Day Midday Time-Lapse</span>
+            <strong>Hurricanes Lowell, Karina &amp; Marie</strong>
+            <span class="teaser-dates">Aug 30 – Sep 10, 2026 · Daily 12:00 p.m. HST (22:00 UTC)</span>
+          </div>
+          <div class="teaser-controls">
+            <button id="teaser-toggle" type="button" class="frame-btn active">⏸ Pause</button>
+            <button id="teaser-restart" type="button" class="frame-btn">↺ Restart</button>
+            <button type="button" class="frame-btn speed-btn" data-rate="0.5">0.5×</button>
+            <button type="button" class="frame-btn speed-btn active" data-rate="1">1×</button>
+            <button type="button" class="frame-btn speed-btn" data-rate="1.5">1.5×</button>
+            <a class="frame-btn gif-btn" href="#conga-line-2026">Inspect 2048 px Stills ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main class="container">
     <!-- Chronological Timeline -->

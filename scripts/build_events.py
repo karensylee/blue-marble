@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from bluemarble import make_blue_marble, save_gif
+from bluemarble import make_blue_marble, save_gif, save_mp4
 from bluemarble.composite import GEO_ALT_KM, SUPPORTED_PROJECTIONS
 from bluemarble.timeutil import to_hst
 
@@ -28,35 +28,58 @@ DOCS = ROOT / "docs"
 IMG_DIR = DOCS / "img"
 
 
-def build_event_gifs(ev: dict, frames_out: list[dict], *, force: bool = False) -> tuple[str | None, str | None]:
-    """Assemble full-disk and crop animated GIFs for an event with >=2 frames."""
+def build_event_animations(
+    ev: dict, frames_out: list[dict], *, force: bool = False
+) -> dict[str, str]:
+    """Assemble full-disk + crop animated GIFs (and optional H.264 MP4s) for an event."""
     ids = ev.get("gif_frames") or [f["id"] for f in frames_out]
     by_id = {f["id"]: f for f in frames_out}
     seq = [by_id[i] for i in ids if i in by_id]
     if len(seq) < 2:
-        return None, None
+        return {}
 
     ev_id = ev["id"]
+    full_imgs = [DOCS / f["full_img"] for f in seq]
+    crop_imgs = [DOCS / f["crop_img"] for f in seq]
+    if not all(p.exists() for p in full_imgs + crop_imgs):
+        return {}
+
+    labels = [f"{f.get('hst', f['label'])}  ({f.get('utc', '')})" for f in seq]
+    dur = int(ev.get("gif_duration_ms", 950))
+    # Keep longer 10+ frame GIFs compact for fast GitHub Pages loading
+    gif_full_px = 640 if len(seq) >= 8 else 720
+    gif_crop_px = 500 if len(seq) >= 8 else 560
+
+    out: dict[str, str] = {}
     full_gif_rel = f"img/{ev_id}.gif"
     crop_gif_rel = f"img/{ev_id}_crop.gif"
     full_gif_path = DOCS / full_gif_rel
     crop_gif_path = DOCS / crop_gif_rel
 
-    full_imgs = [DOCS / f["full_img"] for f in seq]
-    crop_imgs = [DOCS / f["crop_img"] for f in seq]
-    if not all(p.exists() for p in full_imgs + crop_imgs):
-        return (full_gif_rel if full_gif_path.exists() else None), (crop_gif_rel if crop_gif_path.exists() else None)
-
-    labels = [f"{f.get('hst', f['label'])}  ({f.get('utc', '')})" for f in seq]
-    dur = int(ev.get("gif_duration_ms", 950))
-
     if force or not full_gif_path.exists():
-        save_gif(full_imgs, full_gif_path, labels=labels, size=720, duration_ms=dur, pause_last_ms=dur + 600)
+        save_gif(full_imgs, full_gif_path, labels=labels, size=gif_full_px, duration_ms=dur, pause_last_ms=dur + 700)
         print(f"  Wrote {full_gif_path.name} ({full_gif_path.stat().st_size / 1e6:.2f} MB)")
     if force or not crop_gif_path.exists():
-        save_gif(crop_imgs, crop_gif_path, labels=labels, size=560, duration_ms=dur, pause_last_ms=dur + 600)
+        save_gif(crop_imgs, crop_gif_path, labels=labels, size=gif_crop_px, duration_ms=dur, pause_last_ms=dur + 700)
         print(f"  Wrote {crop_gif_path.name} ({crop_gif_path.stat().st_size / 1e6:.2f} MB)")
-    return full_gif_rel, crop_gif_rel
+    out["gif"] = full_gif_rel
+    out["crop_gif"] = crop_gif_rel
+
+    if ev.get("mp4"):
+        full_mp4_rel = f"img/{ev_id}.mp4"
+        crop_mp4_rel = f"img/{ev_id}_crop.mp4"
+        full_mp4_path = DOCS / full_mp4_rel
+        crop_mp4_path = DOCS / crop_mp4_rel
+        if force or not full_mp4_path.exists():
+            save_mp4(full_imgs, full_mp4_path, labels=labels, size=960, hold_s=0.68, fade_s=0.22, pause_last_s=1.5)
+            print(f"  Wrote {full_mp4_path.name} ({full_mp4_path.stat().st_size / 1e6:.2f} MB)")
+        if force or not crop_mp4_path.exists():
+            save_mp4(crop_imgs, crop_mp4_path, labels=labels, size=900, hold_s=0.68, fade_s=0.22, pause_last_s=1.5)
+            print(f"  Wrote {crop_mp4_path.name} ({crop_mp4_path.stat().st_size / 1e6:.2f} MB)")
+        out["mp4"] = full_mp4_rel
+        out["crop_mp4"] = crop_mp4_rel
+
+    return out
 
 
 def main():
@@ -68,6 +91,7 @@ def main():
     p.add_argument("--altitude-km", type=float, default=GEO_ALT_KM, help="Camera altitude (km) for --proj nsper")
     p.add_argument("--no-hawaii-outline", action="store_true", help="Omit thin yellow Hawaiian Islands outline")
     p.add_argument("--only", nargs="*", help="Optional event IDs to render")
+    p.add_argument("--frames", nargs="*", help="Optional frame IDs to render")
     p.add_argument("--force", action="store_true", help="Re-render even if output JPEG already exists")
     p.add_argument("--force-gifs", action="store_true", help="Rebuild animated GIFs even if they already exist")
     args = p.parse_args()
@@ -97,6 +121,8 @@ def main():
 
             need_render = args.force or not (full_path.exists() and crop_path.exists())
             if args.only and ev_id not in args.only:
+                need_render = False
+            if args.frames and fr_id not in args.frames:
                 need_render = False
 
             if need_render:
@@ -160,12 +186,8 @@ def main():
                 }
             frames_out.append(rec)
 
-        gif_rel, crop_gif_rel = build_event_gifs(ev, frames_out, force=(rendered_any or args.force_gifs))
-        ev_out = {**ev, "frames": frames_out}
-        if gif_rel:
-            ev_out["gif"] = gif_rel
-        if crop_gif_rel:
-            ev_out["crop_gif"] = crop_gif_rel
+        anims = build_event_animations(ev, frames_out, force=(rendered_any or args.force_gifs))
+        ev_out = {**ev, "frames": frames_out, **anims}
         out_events.append(ev_out)
 
     meta_path.write_text(
