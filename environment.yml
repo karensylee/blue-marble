@@ -1,0 +1,29 @@
+name: blue-marble
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10,<3.13
+  - satpy>=0.50
+  - pyresample>=1.28
+  - pyspectral
+  - pyorbital
+  - s3fs
+  - xarray
+  - dask
+  - netcdf4
+  - h5netcdf
+  - numpy
+  - scipy
+  - matplotlib
+  - cartopy
+  - pillow
+  - pyyaml
+  - tzdata
+  - jupyterlab
+  - ipywidgets
+  - nbconvert
+  - pytest
+  - ruff
+  - pip
+  - pip:
+      - -e .

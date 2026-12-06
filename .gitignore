@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Raw satellite data, local caches & scratch files
+.cache/
+scratch/
+*.nc
+*.DAT
+*.DAT.bz2
+*.part
+
+# Jupyter
+.ipynb_checkpoints/

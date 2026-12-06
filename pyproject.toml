@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bluemarble"
+version = "0.1.0"
+description = "Pacific 'Blue Marble' (Water Hemisphere) full-disk composites from Himawari-9 and GOES-18"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Karen Burkhart" }]
+keywords = ["himawari", "goes", "satellite", "blue-marble", "hawaii", "satpy"]
+dependencies = [
+  "numpy",
+  "satpy>=0.50",
+  "pyresample>=1.28",
+  "pyspectral",
+  "pyorbital",
+  "s3fs",
+  "xarray",
+  "dask",
+  "netCDF4",
+  "h5netcdf",
+  "pillow",
+  "matplotlib",
+  "pyyaml",
+  "tzdata",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab", "ipywidgets", "cartopy"]
+dev = ["pytest", "ruff", "nbconvert", "ipykernel"]
+
+[project.scripts]
+bluemarble = "bluemarble.cli:main"
+
+[tool.setuptools]
+packages = ["bluemarble"]
+
+[tool.pytest.ini_options]
+markers = ["slow: downloads real satellite data"]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks"]
