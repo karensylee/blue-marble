@@ -26,6 +26,7 @@
         <a class="pill" href="#tsunami-warning-2025">Jul 2025 · Tsunami Warning</a>
         <a class="pill" href="#conga-line-2026">Aug–Sep 2026 · Hurricane Conga Line</a>
         <a class="pill" href="#second-kona-low-2026">Mar 2026 · Second Kona Low</a>
+        <a class="pill pill-outline" href="#distortion">Pixel Distortion</a>
         <a class="pill pill-outline" href="#sunglint">Why the Sun Glare?</a>
         <a class="pill pill-outline" href="#about">How It's Made</a>
       </nav>
@@ -111,6 +112,231 @@
     <div id="events-root" class="events-stack" aria-live="polite">
       <p class="loading">Loading satellite composites…</p>
     </div>
+
+    <!-- Pixel Distortion -->
+    <section id="distortion" class="distortion-card" aria-labelledby="distortion-title">
+      <div class="distortion-header">
+        <span class="badge badge-red">Viewing Geometry</span>
+        <h2 id="distortion-title">Pixel Distortion: Why Pixels Grow Away from Nadir</h2>
+        <p class="distortion-lead">
+          A geostationary imager does not sample the ground in kilometres. It steps its mirrors by a fixed
+          <em>angle</em> per pixel: 14, 28 or 56 µrad for its 0.5, 1 and 2 km bands. Those sizes hold only at
+          <strong>nadir</strong>, the sub-satellite point on the equator directly below the spacecraft. Away from nadir,
+          two things enlarge the same angular pixel on the ground. The <strong>slant range</strong> grows (from 35,786 km
+          to more than 41,000 km), and the <strong>curved Earth tilts away</strong> from the line of sight. A pixel's
+          length toward nadir grows by <code>(D/h)/cos VZA</code> and its area by <code>(D/h)²/cos VZA</code>, where VZA
+          is the satellite zenith angle and <code>D/h</code> is slant range over orbital altitude.
+        </p>
+      </div>
+
+      <figure class="dist-figure">
+        <button type="button" class="dist-zoom" data-src="img/distortion/geometry.png"
+          data-caption="Viewing geometry of Himawari-9 and GOES-18 from 35,786 km, with footprint growth and cloud-top parallax">
+          <img src="img/distortion/geometry.png" loading="lazy" width="1890" height="896"
+            alt="Left: to-scale equatorial cross-section with Himawari-9 at 140.7°E and GOES-18 at 137.2°W and their lines of sight to Hawaiʻi's longitude. Right: close-up showing one angular pixel making a 2.2 times longer footprint at 60° zenith angle, and a cloud top displaced by H times tan VZA." />
+        </button>
+        <figcaption>
+          <strong>Figure 1.</strong> (a) To scale: Hawaiʻi's longitude on the equator lies 24° off nadir for GOES-18
+          but 70° off nadir for Himawari-9. (b) Not to scale: the same angular pixel covers a longer strip of ground on an
+          oblique line of sight. Any elevated feature, such as a cloud top, is drawn displaced <em>away</em> from nadir by
+          <code>H·tan VZA</code> (parallax).
+        </figcaption>
+      </figure>
+
+      <h3 class="dist-h3">The instruments: AHI on Himawari-9 and ABI on GOES-18</h3>
+      <p class="dist-p">
+        Both are 16-band imagers built on the same design, with identical nadir sampling. Their nominal resolutions and
+        navigation accuracy are quoted <em>at nadir</em>. Navigation error is an angle, so on the ground it grows exactly
+        like the pixel does.
+      </p>
+      <div class="table-wrap">
+        <table class="dist-table" id="instrument-table">
+          <thead>
+            <tr>
+              <th scope="col">Satellite · instrument</th>
+              <th scope="col">Bands</th>
+              <th scope="col">Nadir pixel</th>
+              <th scope="col">Angular step</th>
+              <th scope="col">Navigation accuracy at nadir</th>
+              <th scope="col">What bluemarble reads</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="dist-note">
+        Navigation: the GOES-R series requirement is 1 km (3σ, 28 µrad) at the sub-satellite point. For AHI, JMA
+        validation reports errors under 1 km, and about 0.3 km typical from landmark matching. The GOES-18
+        <code>ABI-L2-MCMIPF</code> product this package reads stores every band on the 2 km grid. Its 0.5 km red band
+        is therefore already averaged to 2 km.
+      </p>
+
+      <figure class="dist-figure">
+        <button type="button" class="dist-zoom" data-src="img/distortion/curves.png"
+          data-caption="Pixel length and cloud-top parallax as a function of satellite zenith angle">
+          <img src="img/distortion/curves.png" loading="lazy" width="1890" height="700"
+            alt="Two line charts against satellite zenith angle from 0 to 80 degrees. Left: pixel length toward nadir for 0.5, 1 and 2 km bands, rising to 3.3, 6.5 and 13 km at 80 degrees. Right: parallax displacement for 3, 10 and 16 km cloud tops, reaching 17, 58 and over 80 km at 80 degrees." />
+        </button>
+        <figcaption>
+          <strong>Figure 2.</strong> Error growth with zenith angle, identical for AHI and ABI. Dotted lines mark
+          Honolulu as GOES-18 sees it (34°), the composite seam (47°) and Honolulu as Himawari-9 sees it (72°).
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="dist-table dist-table-num" id="vza-table">
+          <caption>Error growth by satellite zenith angle (applies to both AHI and ABI)</caption>
+          <thead>
+            <tr>
+              <th scope="col">VZA</th>
+              <th scope="col">Distance<br>from nadir</th>
+              <th scope="col">Pixel width<br>(across)</th>
+              <th scope="col">Pixel length<br>(toward nadir)</th>
+              <th scope="col">Pixel<br>area</th>
+              <th scope="col">0.5 / 1 / 2 km<br>bands become</th>
+              <th scope="col">1 km nav.<br>error becomes</th>
+              <th scope="col">Parallax,<br>10 km cloud</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="8" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+
+      <h3 class="dist-h3">Distortion maps on real imagery</h3>
+      <p class="dist-p">
+        The same moment, 4 September 2026 at 22:00 UTC (noon in Hawaiʻi, Hurricanes Lowell, Karina and Marie), seen by
+        each satellite in its own native view, then as the blended composite. <strong>Red marks where a pixel covers more
+        ground than it does at nadir</strong>: clear near nadir, opaque red at 8× the nadir area and beyond. White
+        contours mark 1.25×, 2×, 4× and 8×. Use the slider to fade the overlay.
+      </p>
+
+      <div class="dist-viewer">
+        <div class="dist-tabs" role="tablist" aria-label="Choose a view">
+          <button type="button" role="tab" class="frame-btn active" data-view="himawari" aria-selected="true">Himawari-9 AHI</button>
+          <button type="button" role="tab" class="frame-btn" data-view="goes" aria-selected="false">GOES-18 ABI</button>
+          <button type="button" role="tab" class="frame-btn" data-view="composite" aria-selected="false">Combined (bluemarble)</button>
+        </div>
+        <div class="dist-viewer-grid">
+          <div class="dist-stage">
+            <img id="dist-base" src="img/distortion/himawari.jpg" width="1400" height="1400"
+              alt="Himawari-9 native full disk at 22:00 UTC on 4 September 2026" />
+            <img id="dist-overlay" class="dist-overlay" src="img/distortion/himawari_overlay.webp" width="1400" height="1400"
+              alt="" aria-hidden="true" />
+          </div>
+          <div class="dist-side">
+            <label class="dist-slider-label" for="dist-opacity">Distortion overlay <span id="dist-opacity-val">100%</span></label>
+            <input id="dist-opacity" class="frame-slider" type="range" min="0" max="100" value="100" />
+            <div class="dist-legend" aria-hidden="true">
+              <div class="dist-legend-bar"></div>
+              <div class="dist-legend-ticks"><span>1× nadir</span><span>2×</span><span>4×</span><span>≥8×</span></div>
+            </div>
+            <p class="dist-legend-cap">Pixel ground area relative to nadir</p>
+            <div id="dist-view-text" class="dist-view-text"></div>
+            <button type="button" id="dist-annotated" class="frame-btn gif-btn">Open annotated figure ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="dist-h3">How the combined image handles these distortions</h3>
+      <figure class="dist-figure">
+        <button type="button" class="dist-zoom" data-src="img/distortion/blend_panels.png"
+          data-caption="Pixel area across the Water Hemisphere for each satellite alone, the bluemarble blend, and the parallax gap between the two views">
+          <img src="img/distortion/blend_panels.png" loading="lazy" width="1776" height="603"
+            alt="Four disk maps of the Water Hemisphere. Himawari-9 alone and GOES-18 alone each keep 45 percent of the disk under twice the nadir pixel area. The bluemarble blend keeps 84 percent under twice. A fourth map shows the parallax gap for a 10 km cloud top, 22 km on the seam at the equator." />
+        </button>
+        <figcaption>
+          <strong>Figure 3.</strong> The composite's disk (centred on 178.25°W) as each satellite alone would fill it,
+          and as <code>bluemarble</code> fills it. Grey areas cannot be seen by that satellite.
+        </figcaption>
+      </figure>
+
+      <div class="dist-grid">
+        <div>
+          <h4>1 · Every pixel comes from the less oblique view</h4>
+          <p>
+            <code>blend_weights()</code> weights each output pixel toward the satellite with the smaller zenith angle,
+            with an 8° logistic feather centred on equal angles. On its own, either satellite keeps only
+            <strong id="cov-single">45%</strong> of this disk under 2× the nadir pixel area. The blend keeps
+            <strong id="cov-blend">84%</strong>. Within ±60° latitude, no pixel uses a view steeper than
+            <strong id="cov-maxvza">76°</strong>. Honolulu comes entirely from GOES-18, with 1.27× pixel area. From
+            Himawari-9 it would be 4×.
+          </p>
+        </div>
+        <div>
+          <h4>2 · Along the equator, the seam is the worst case</h4>
+          <p>
+            Where the satellites hand over (178.25°W at the equator), both look in at 47°. That costs 1.63× pixel area
+            and stretches a 1 km navigation error to 1.55 km. Every other point on the disk at that latitude is seen
+            more directly by one of the two satellites.
+          </p>
+        </div>
+        <div>
+          <h4>3 · Oblique views are corrected radiometrically</h4>
+          <p>
+            Sunlight scattered by the air (Rayleigh scattering) increases along the longer path of an oblique view.
+            <code>rayleigh_correct()</code> removes it using each pixel's own zenith and relative azimuth angles, so
+            the limb does not wash out blue. GOES-18 is colour-matched to Himawari-9 using only pixels below 72° zenith
+            angle from both satellites, so limb pixels never set the colours.
+          </p>
+        </div>
+        <div>
+          <h4>4 · Resampled in the satellites' own scan geometry</h4>
+          <p>
+            Each output pixel is traced back to a fractional row and column of the satellite's fixed scan grid, so there
+            is no antimeridian seam. Fine bands are box-averaged before bilinear sampling. Pixels beyond both satellites'
+            horizons (the polar caps past about 81°) are filled with a dark fringe rather than stretched data.
+          </p>
+        </div>
+      </div>
+
+      <div class="dist-limits">
+        <h4>What the composite does <em>not</em> correct</h4>
+        <ul>
+          <li>
+            <strong>Parallax.</strong> The two satellites displace a cloud top in opposite directions. For a 10 km
+            cloud top the two images sit <strong id="gap-eq">22 km</strong> apart on the seam at the equator, widening to
+            about <strong id="gap-60">58 km</strong> at ±60° latitude. The 8° feather softens this into a blur instead
+            of a hard double edge, but no height-based parallax correction is applied.
+          </li>
+          <li>
+            <strong>Lost detail at the poles.</strong> Resampling cannot restore resolution an oblique view never
+            captured. The composite is itself a view from 35,786 km, so its own pixels grow toward its limb too: about
+            <span id="out-px">5.35</span> km at the centre of the 2048 px gallery images. That is coarse enough that
+            output pixels are larger than the source footprint over 99.99% of the disk (typically about 4×). Source
+            distortion becomes a visible loss of sharpness only in the polar fringe poleward of about 72° latitude.
+          </li>
+          <li>
+            <strong>Terrain and navigation error.</strong> Mountains shift by the same parallax rule as clouds, and the
+            navigation error in the table below applies unchanged.
+          </li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dist-table dist-table-num" id="location-table">
+          <caption>Geometric error budget at Pacific locations: what each satellite sees and what bluemarble uses</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Location</th>
+              <th scope="colgroup" colspan="4" class="th-him">Himawari-9 AHI (140.7°E)</th>
+              <th scope="colgroup" colspan="4" class="th-goes">GOES-18 ABI (137.2°W)</th>
+              <th scope="col" rowspan="2">bluemarble uses</th>
+            </tr>
+            <tr>
+              <th scope="col">VZA</th><th scope="col">Area ×</th><th scope="col">Nav. error</th><th scope="col">Parallax</th>
+              <th scope="col">VZA</th><th scope="col">Area ×</th><th scope="col">Nav. error</th><th scope="col">Parallax</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="10" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="dist-note">
+        Nav. error = 1 km nadir navigation bound × pixel stretch toward nadir. Parallax is for a 10 km cloud top. A dash
+        means the location is beyond that satellite's horizon (or above 85° VZA, where these numbers stop being useful).
+        Spherical-Earth geometry. Pixel areas agree with an exact WGS84 fixed-grid calculation to within 1% up to 78° VZA.
+        Compute these for any point with <code>bluemarble.distortion.location_report(lon, lat)</code>.
+      </p>
+    </section>
 
     <!-- Sun Glare / Sunglint Explanation -->
     <section id="sunglint" class="sunglint-card">
@@ -220,5 +446,6 @@ bluemarble "2026-03-22 12:00" --tz Pacific/Honolulu --proj nsper -o kona_low.png
   </div>
 
   <script src="app.js"></script>
+  <script src="distortion.js"></script>
 </body>
 </html>

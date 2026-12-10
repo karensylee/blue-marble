@@ -118,9 +118,34 @@ Because these composites combine **two geostationary satellites** stationed on o
 
 ---
 
+## Pixel Distortion Away from Nadir
+
+![Himawari-9, GOES-18 and the combined composite with red marking pixel-area distortion](docs/img/distortion/triptych.jpg)
+
+*4 Sep 2026 22:00 UTC. Red = pixel ground area relative to the sub-satellite point (nadir); white contours at 1.25×, 2×, 4×, 8×; cyan dashed = the composite's 50/50 seam. [Interactive version →](https://karensylee.github.io/blue-marble/#distortion)*
+
+Both imagers step a fixed angle per pixel (AHI and ABI: 14 / 28 / 56 µrad for the 0.5 / 1 / 2 km bands). Away from nadir, the slant range grows and the curved Earth tilts away from the line of sight. A pixel's length toward nadir therefore grows by `(D/h)/cos VZA` and its area by `(D/h)²/cos VZA`. Navigation error (1 km at nadir: the GOES-R 3σ requirement, and JMA's bound for AHI) grows the same way. A cloud top at height `H` is displaced away from nadir by about `H·tan VZA`.
+
+| Location | Himawari-9 VZA · area · 1 km nav. error · 10 km parallax | GOES-18 VZA · area · nav. error · parallax | bluemarble uses |
+| :-- | :-- | :-- | :-- |
+| Honolulu | 71.8° · 3.95× · 3.56 km · 30.7 km | 34.2° · 1.27× · 1.24 km · 6.8 km | GOES-18 |
+| Seam (178.25°W, 0°) | 47.4° · 1.63× · 1.55 km · 10.9 km | 47.4° · 1.63× · 1.55 km · 10.9 km | 50 / 50 |
+| Tokyo | 41.4° · 1.44× · 1.39 km · 8.8 km | beyond horizon | Himawari-9 |
+
+Blending by zenith angle keeps **84%** of the Water Hemisphere disk under 2× the nadir pixel area, against 45% for either satellite alone. Parallax is not corrected. The two views of a 10 km cloud top sit about 22 km apart on the seam at the equator.
+
+```python
+from bluemarble import location_report, make_single_satellite
+
+location_report(-157.86, 21.31)          # VZA, footprint per band, nav. error, parallax, blend weight
+make_single_satellite("2026-09-04 12:00", "himawari").save("himawari_native.jpg")
+```
+
+---
+
 ## Known Limitations
 
-- **Inter-satellite scan offset & parallax:** GOES-18 full-disk scans start ~20 seconds after Himawari-9's `:x0` boundary, and high-altitude cloud tops viewed from different geometries exhibit slight parallax near the overlap crossover.
+- **Inter-satellite scan offset & parallax:** GOES-18 full-disk scans start ~20 seconds after Himawari-9's `:x0` boundary. Cloud tops are not parallax-corrected, so a 10 km cloud top appears about 22 km apart in the two views at the equatorial seam (about 58 km at ±60° latitude); the 8° feather blurs rather than doubles it.
 - **Sunglint:** Specular solar reflection over calm ocean appears in different locations for Himawari-9 vs. GOES-18 because of their opposite viewing angles.
 - **Polar horizon (~81° N/S):** Geostationary satellites cannot observe Earth's extreme poles beyond ~81° latitude; tiny polar fringes at the top/bottom limb are filled softly so the disk edge stays clean.
 - **Night hemisphere:** True visible sunlight is absent after sunset; night-mode clouds are approximated from 10.4 µm thermal infrared brightness temperatures.
@@ -135,6 +160,7 @@ ruff check bluemarble scripts tests
 pytest -v                # fast unit tests
 pytest -v -m slow        # live low-res integration test against AWS NODD
 python scripts/build_events.py  # regenerate docs/img/* and docs/events.json from events.yaml
+python scripts/build_distortion_figures.py  # regenerate docs/img/distortion/* and docs/distortion.json
 ```
 
 ---

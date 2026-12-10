@@ -583,6 +583,75 @@ def _add_limb_glow(rgb, area, sza, on_earth, thickness: float = 0.011):
     return out
 
 
+#: Native fixed-grid geometry of each satellite (``sweep`` axis differs: JMA uses y, GOES-R uses x).
+NATIVE_GEOS = {
+    "himawari": {"sublon": HIMAWARI_SUBLON, "h": 35785863.0, "sweep": "y", "label": "Himawari-9 AHI"},
+    "goes": {"sublon": GOES18_SUBLON, "h": 35786023.0, "sweep": "x", "label": "GOES-18 ABI"},
+}
+
+
+def native_area(satellite: str, size: int = 1816, half_extent_m: float = 5448000.0):
+    """Full-disk AreaDefinition in ``satellite``'s own geostationary view (scan angle × h).
+
+    The defaults give an exact 6 km pixel, which divides the 0.5/1/2 km source
+    grids evenly so bands are box-averaged instead of aliased.
+    """
+    from pyresample.geometry import AreaDefinition
+
+    g = NATIVE_GEOS[satellite]
+    proj = {
+        "proj": "geos", "h": g["h"], "lon_0": g["sublon"], "sweep": g["sweep"],
+        "ellps": "WGS84", "units": "m",
+    }
+    extent = (-half_extent_m, -half_extent_m, half_extent_m, half_extent_m)
+    return AreaDefinition(f"{satellite}_native", g["label"], "geos", proj, size, size, extent)
+
+
+def make_single_satellite(
+    when,
+    satellite: str,
+    *,
+    tz: str | None = DEFAULT_TZ,
+    size: int = 1816,
+    night: str = "ir",
+    outline_hawaii: bool = True,
+    search_minutes: int = 30,
+    verbose: bool = True,
+) -> Composite:
+    """Render one satellite's full disk in its own native geostationary view (no blending).
+
+    Uses the same radiometric pipeline as :func:`make_blue_marble` so the two can
+    be compared pixel for pixel.
+    """
+    if satellite not in NATIVE_GEOS:
+        raise ValueError(f"satellite must be one of {tuple(NATIVE_GEOS)}, got {satellite!r}")
+    t = parse_when(when, tz, DEFAULT_CENTER_LON)
+    hgran, ggran = fetch_pair(t, search_minutes, verbose=verbose)
+    area = native_area(satellite, size=size)
+    lon, lat = area.get_lonlats()
+    ok = np.isfinite(lon) & (np.abs(lon) <= 360) & np.isfinite(lat) & (np.abs(lat) <= 90)
+    lon = np.where(ok, lon, np.nan)
+    lat = np.where(ok, lat, np.nan)
+    scan = hgran.scan_time if satellite == "himawari" else ggran.scan_time
+    sun_azi, sza = solar_angles(scan, lon, lat)
+
+    empty_rgb = np.full((3, *lon.shape), np.nan, np.float32)
+    empty = np.full(lon.shape, np.nan, np.float32)
+    if satellite == "himawari":
+        rgb3, ir, vza = read_himawari(hgran, area, lon, lat, sun_azi, sza)
+        args = (rgb3, ir, empty_rgb, empty)
+        vzas = {"vza_h": vza, "vza_g": empty}
+    else:
+        rgb3, ir, vza = read_goes(ggran, area, lon, lat, sun_azi, sza)
+        args = (empty_rgb, empty, rgb3, ir)
+        vzas = {"vza_h": empty, "vza_g": vza}
+    rgb, parts = blend(*args, area, scan, night=night, match_colors=False, sza=sza, **vzas)
+    parts.update(clean_rgb=rgb, outline_hawaii=outline_hawaii, vza=vza)
+    if outline_hawaii:
+        rgb = draw_hawaii_outline(rgb, area, width=1.4)
+    return Composite(rgb, area, t, hgran.scan_time, ggran.scan_time, parts)
+
+
 # --------------------------------------------------------------------------- public entry point
 def make_blue_marble(
     when,

@@ -1,0 +1,588 @@
+{
+  "frame": {
+    "when": "2026-09-04 12:00",
+    "tz": "Pacific/Honolulu",
+    "himawari_scan": "2026-09-04T22:00:00Z",
+    "goes_scan": "2026-09-04T22:00:20Z"
+  },
+  "geo_altitude_km": 35786.023,
+  "instruments": {
+    "himawari": {
+      "satellite": "Himawari-9",
+      "instrument": "AHI",
+      "sublon": 140.7,
+      "bands": [
+        {
+          "band": "B03 red 0.64 µm",
+          "nadir_km": 0.5,
+          "ifov_urad": 14.0
+        },
+        {
+          "band": "B01/B02/B04 blue, green, NIR",
+          "nadir_km": 1.0,
+          "ifov_urad": 27.9
+        },
+        {
+          "band": "B05–B16 IR (B13 10.4 µm)",
+          "nadir_km": 2.0,
+          "ifov_urad": 55.9
+        }
+      ],
+      "navigation_km": 1.0,
+      "navigation_typical_km": 0.3,
+      "used_km": 1.0,
+      "used_note": "L1b HSD: B01/B02 at 1 km, B03 at 0.5 km, B13 at 2 km"
+    },
+    "goes": {
+      "satellite": "GOES-18",
+      "instrument": "ABI",
+      "sublon": -137.2,
+      "bands": [
+        {
+          "band": "C02 red 0.64 µm",
+          "nadir_km": 0.5,
+          "ifov_urad": 14.0
+        },
+        {
+          "band": "C01/C03/C05 blue, veggie, snow/ice",
+          "nadir_km": 1.0,
+          "ifov_urad": 27.9
+        },
+        {
+          "band": "C04, C06–C16 IR (C13 10.3 µm)",
+          "nadir_km": 2.0,
+          "ifov_urad": 55.9
+        }
+      ],
+      "navigation_km": 1.0,
+      "navigation_typical_km": null,
+      "used_km": 2.0,
+      "used_note": "L2 MCMIP: all 16 bands remapped to the 2 km grid"
+    }
+  },
+  "vza_table": [
+    {
+      "vza": 0,
+      "distance_km": 0,
+      "tangential": 1.0,
+      "radial": 1.0,
+      "area": 1.0,
+      "parallax_10km": 0.0
+    },
+    {
+      "vza": 20,
+      "distance_km": 1895,
+      "tangential": 1.01,
+      "radial": 1.07,
+      "area": 1.08,
+      "parallax_10km": 3.6
+    },
+    {
+      "vza": 30,
+      "distance_km": 2854,
+      "tangential": 1.02,
+      "radial": 1.18,
+      "area": 1.2,
+      "parallax_10km": 5.8
+    },
+    {
+      "vza": 40,
+      "distance_km": 3828,
+      "tangential": 1.04,
+      "radial": 1.35,
+      "area": 1.4,
+      "parallax_10km": 8.4
+    },
+    {
+      "vza": 50,
+      "distance_km": 4821,
+      "tangential": 1.06,
+      "radial": 1.64,
+      "area": 1.73,
+      "parallax_10km": 11.9
+    },
+    {
+      "vza": 60,
+      "distance_km": 5836,
+      "tangential": 1.08,
+      "radial": 2.16,
+      "area": 2.33,
+      "parallax_10km": 17.4
+    },
+    {
+      "vza": 70,
+      "distance_km": 6876,
+      "tangential": 1.11,
+      "radial": 3.23,
+      "area": 3.57,
+      "parallax_10km": 27.7
+    },
+    {
+      "vza": 75,
+      "distance_km": 7406,
+      "tangential": 1.12,
+      "radial": 4.32,
+      "area": 4.84,
+      "parallax_10km": 37.8
+    },
+    {
+      "vza": 80,
+      "distance_km": 7944,
+      "tangential": 1.13,
+      "radial": 6.53,
+      "area": 7.41,
+      "parallax_10km": 58.3
+    }
+  ],
+  "locations": [
+    {
+      "name": "Honolulu, Hawaiʻi",
+      "lon": -157.86,
+      "lat": 21.31,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 71.8,
+        "slant_km": 39738,
+        "area_factor": 3.95,
+        "radial_factor": 3.56,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.56,
+            1.78
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.11,
+            3.56
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.22,
+            7.11
+          ]
+        },
+        "navigation_km": 3.56,
+        "parallax_km": 30.7
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 34.2,
+        "slant_km": 36743,
+        "area_factor": 1.27,
+        "radial_factor": 1.24,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.51,
+            0.62
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.03,
+            1.24
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.05,
+            2.48
+          ]
+        },
+        "navigation_km": 1.24,
+        "parallax_km": 6.8
+      },
+      "weight_himawari": 0.0
+    },
+    {
+      "name": "Composite centre (178.25°W, 0°)",
+      "lon": -178.25,
+      "lat": 0.0,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 47.4,
+        "slant_km": 37593,
+        "area_factor": 1.63,
+        "radial_factor": 1.55,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.53,
+            0.78
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.05,
+            1.55
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.1,
+            3.11
+          ]
+        },
+        "navigation_km": 1.55,
+        "parallax_km": 10.9
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 47.4,
+        "slant_km": 37593,
+        "area_factor": 1.63,
+        "radial_factor": 1.55,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.53,
+            0.78
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.05,
+            1.55
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.1,
+            3.11
+          ]
+        },
+        "navigation_km": 1.55,
+        "parallax_km": 10.9
+      },
+      "weight_himawari": 0.5
+    },
+    {
+      "name": "Tahiti",
+      "lon": -149.57,
+      "lat": -17.65,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 79.3,
+        "slant_km": 40510,
+        "area_factor": 6.87,
+        "radial_factor": 6.07,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.57,
+            3.04
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.13,
+            6.07
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.26,
+            12.15
+          ]
+        },
+        "navigation_km": 6.07,
+        "parallax_km": 54.0
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 25.1,
+        "slant_km": 36309,
+        "area_factor": 1.14,
+        "radial_factor": 1.12,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.51,
+            0.56
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.01,
+            1.12
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.03,
+            2.24
+          ]
+        },
+        "navigation_km": 1.12,
+        "parallax_km": 4.7
+      },
+      "weight_himawari": 0.0
+    },
+    {
+      "name": "Auckland",
+      "lon": 174.76,
+      "lat": -36.85,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 55.6,
+        "slant_km": 38239,
+        "area_factor": 2.02,
+        "radial_factor": 1.89,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.53,
+            0.95
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.07,
+            1.89
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.14,
+            3.79
+          ]
+        },
+        "navigation_km": 1.89,
+        "parallax_km": 14.7
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 65.6,
+        "slant_km": 39127,
+        "area_factor": 2.89,
+        "radial_factor": 2.64,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.55,
+            1.32
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.09,
+            2.64
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.19,
+            5.28
+          ]
+        },
+        "navigation_km": 2.64,
+        "parallax_km": 22.1
+      },
+      "weight_himawari": 0.993
+    },
+    {
+      "name": "Guam",
+      "lon": 144.79,
+      "lat": 13.44,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 16.5,
+        "slant_km": 36017,
+        "area_factor": 1.06,
+        "radial_factor": 1.05,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.5,
+            0.52
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.01,
+            1.05
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.01,
+            2.1
+          ]
+        },
+        "navigation_km": 1.05,
+        "parallax_km": 3.0
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 87.0,
+        "slant_km": 41350,
+        "area_factor": 25.69,
+        "radial_factor": 22.24,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.58,
+            11.12
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.16,
+            22.24
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.31,
+            44.47
+          ]
+        },
+        "navigation_km": 22.24,
+        "parallax_km": null
+      },
+      "weight_himawari": 1.0
+    },
+    {
+      "name": "Tokyo",
+      "lon": 139.69,
+      "lat": 35.68,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 41.4,
+        "slant_km": 37176,
+        "area_factor": 1.44,
+        "radial_factor": 1.39,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.52,
+            0.69
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.04,
+            1.39
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.08,
+            2.77
+          ]
+        },
+        "navigation_km": 1.39,
+        "parallax_km": 8.8
+      },
+      "goes": {
+        "visible": false
+      },
+      "weight_himawari": 1.0
+    },
+    {
+      "name": "Kamchatka (M8.8 epicentre)",
+      "lon": 160.4,
+      "lat": 52.5,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 62.8,
+        "slant_km": 38865,
+        "area_factor": 2.58,
+        "radial_factor": 2.37,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.54,
+            1.19
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.09,
+            2.37
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.17,
+            4.74
+          ]
+        },
+        "navigation_km": 2.37,
+        "parallax_km": 19.5
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 82.2,
+        "slant_km": 40827,
+        "area_factor": 9.62,
+        "radial_factor": 8.44,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.57,
+            4.22
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.14,
+            8.44
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.28,
+            16.87
+          ]
+        },
+        "navigation_km": 8.44,
+        "parallax_km": 76.8
+      },
+      "weight_himawari": 1.0
+    },
+    {
+      "name": "Anchorage",
+      "lon": -149.9,
+      "lat": 61.2,
+      "himawari": {
+        "visible": true,
+        "vza_deg": 88.9,
+        "slant_km": 41561,
+        "area_factor": 72.22,
+        "radial_factor": 62.2,
+        "footprint_km": {
+          "B03 red 0.64 µm": [
+            0.58,
+            31.1
+          ],
+          "B01/B02/B04 blue, green, NIR": [
+            1.16,
+            62.2
+          ],
+          "B05–B16 IR (B13 10.4 µm)": [
+            2.32,
+            124.4
+          ]
+        },
+        "navigation_km": 62.2,
+        "parallax_km": null
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 70.1,
+        "slant_km": 39572,
+        "area_factor": 3.6,
+        "radial_factor": 3.25,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.55,
+            1.63
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.11,
+            3.25
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.21,
+            6.51
+          ]
+        },
+        "navigation_km": 3.25,
+        "parallax_km": 27.9
+      },
+      "weight_himawari": 0.0
+    },
+    {
+      "name": "Los Angeles",
+      "lon": -118.24,
+      "lat": 34.05,
+      "himawari": {
+        "visible": false
+      },
+      "goes": {
+        "visible": true,
+        "vza_deg": 44.5,
+        "slant_km": 37382,
+        "area_factor": 1.53,
+        "radial_factor": 1.46,
+        "footprint_km": {
+          "C02 red 0.64 µm": [
+            0.52,
+            0.73
+          ],
+          "C01/C03/C05 blue, veggie, snow/ice": [
+            1.04,
+            1.46
+          ],
+          "C04, C06–C16 IR (C13 10.3 µm)": [
+            2.09,
+            2.93
+          ]
+        },
+        "navigation_km": 1.46,
+        "parallax_km": 9.8
+      },
+      "weight_himawari": 0.0
+    }
+  ],
+  "coverage": {
+    "himawari": {
+      "visible": 0.85740247747969,
+      "lt2": 0.45504287945617256,
+      "lt4": 0.6676129944890321
+    },
+    "goes": {
+      "visible": 0.85740247747969,
+      "lt2": 0.45504287945617256,
+      "lt4": 0.6676129944890321
+    },
+    "blend": {
+      "visible": 1.0,
+      "lt2": 0.8420778608406928,
+      "lt4": 0.973447154631276
+    },
+    "seam_gap_km": 21.836049768042844,
+    "seam_gap_60_km": 57.93610399597018,
+    "max_vza_within_60lat": 75.97739000880395
+  },
+  "composite_pixel_km": 5.35
+}
