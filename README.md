@@ -110,11 +110,11 @@ Open [notebooks/blue_marble.ipynb](notebooks/blue_marble.ipynb) locally in Jupyt
 
 ---
 
-## Why Is There Sun Glare on the Ocean? (Sunglint)
+## Sun Glint
 
-The soft silver-bronze patches glowing across the open equatorial Pacific are **sunglint** — mirror-like specular reflection of sunlight off the ocean surface straight into the satellite sensor. Calm, glassy seas concentrate sunglint into a bright, tight spot, while choppy trade-wind waves scatter it into a wider, softer sheen.
+The bright silver patches over the open Pacific are **sun glint**: sunlight reflected off the sea surface straight into the sensor. Calm water gives a small, bright spot; wind-roughened water spreads it into a wider, dimmer patch.
 
-Because these composites combine **two geostationary satellites** stationed on opposite sides of the Pacific (Himawari-9 at 140.7°E and GOES-18 at 137.2°W), each spacecraft observes the mirror reflection at a *different* location on the ocean — which is why two symmetric sunglint patches often appear east and west of the subsolar point around Hawaiʻi midday (~22:00 UTC).
+Each satellite sees glint between the subsolar point and its own nadir. Himawari-9 (140.7°E) and GOES-18 (137.2°W) look from opposite sides, so the composite shows two patches, one on each side of the subsolar point.
 
 ---
 
@@ -146,7 +146,7 @@ make_single_satellite("2026-09-04 12:00", "himawari").save("himawari_native.jpg"
 ## Known Limitations
 
 - **Inter-satellite scan offset & parallax:** GOES-18 full-disk scans start ~20 seconds after Himawari-9's `:x0` boundary. Cloud tops are not parallax-corrected, so a 10 km cloud top appears about 22 km apart in the two views at the equatorial seam (about 58 km at ±60° latitude); the 8° feather blurs rather than doubles it.
-- **Sunglint:** Specular solar reflection over calm ocean appears in different locations for Himawari-9 vs. GOES-18 because of their opposite viewing angles.
+- **Sun glint:** Each satellite sees glint in a different place, so the composite shows two patches.
 - **Polar horizon (~81° N/S):** Geostationary satellites cannot observe Earth's extreme poles beyond ~81° latitude; tiny polar fringes at the top/bottom limb are filled softly so the disk edge stays clean.
 - **Night hemisphere:** True visible sunlight is absent after sunset; night-mode clouds are approximated from 10.4 µm thermal infrared brightness temperatures.
 
